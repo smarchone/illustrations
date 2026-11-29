@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Dino · run</title>
+<link rel="stylesheet" href="lib/style.css">
+</head>
+<body>
+<div class="stage">
+  <canvas class="band" id="band"></canvas>
+  <div class="hint" id="hint">space or tap to begin</div>
+</div>
+<script src="lib/world.js"></script>
+<script src="lib/ending.js"></script>
+<script>
+(function () {
+  const band = document.getElementById("band"), hint = document.getElementById("hint");
+  const ctx = band.getContext("2d");
+  const G = 1800, JUMP = 540;
+  let W, H, heroX;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = band.clientWidth; H = band.clientHeight;
+    band.width = W * dpr; band.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    heroX = Math.round(Math.min(110, W * 0.25));
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  const rnd = CD.rng(42);
+  let d = 0, t = 0, y = 0, vy = 0, stumble = 0, started = false, over = false, last = 0;
+  const obstacles = [];
+  let nextObs = CD.STAGES[1].d0 + 240;
+
+  function press() {
+    if (over) return;
+    if (!started) { started = true; hint.textContent = "space or tap to jump"; return; }
+    const s = CD.stageAt(d);
+    if (y === 0 && s.sprite !== "baby") vy = JUMP;
+  }
+  addEventListener("keydown", (e) => {
+    if (over) return;
+    if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); press(); }
+  });
+  band.addEventListener("pointerdown", press);
+  document.querySelector(".stage").addEventListener("pointerdown", (e) => { if (e.target !== band) press(); });
+
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
+    last = ts;
+    const s = CD.stageAt(d);
+    if (started && !over) {
+      t += dt;
+      d += s.speed * (stumble > 0 ? 0.45 : 1) * dt;
+      stumble = Math.max(0, stumble - dt);
+      if (y > 0 || vy > 0) { vy -= G * dt; y += vy * dt; if (y <= 0) { y = 0; vy = 0; } }
+
+      while (nextObs < d + W) {
+        const os = CD.stageAt(nextObs);
+        if (os.obstacles.length && nextObs < os.d1 - os.speed * 0.6)
+          obstacles.push({ type: os.obstacles[Math.floor(rnd() * os.obstacles.length)], x: nextObs });
+        nextObs += Math.max(160, os.speed * (1.0 + rnd() * 1.5));
+      }
+      const rows = CD.heroRows(d), P = CD.P;
+      for (const o of obstacles) {
+        if (o.hit) continue;
+        const ox = heroX + o.x - d, spec = CD.OBS[o.type];
+        if (heroX + 7 * P > ox + 2 && heroX + 2 * P < ox + spec.w * P - 2 && y < spec.h * P - 2 && y + rows * P > 0) {
+          o.hit = true; stumble = 0.7;
+        }
+      }
+      while (obstacles.length && heroX + obstacles[0].x - d < -60) obstacles.shift();
+
+      if (d >= CD.TOTAL) {
+        over = true;
+        hint.textContent = "";
+        CD.ending(band, { hero: { x: heroX + 13, y: H - 24 - y - 24 } });
+      }
+    }
+    if (!over) {
+      const rate = s.sprite === "baby" || s.sprite === "old" ? 4 : 8;
+      const fr = !started || y > 0 ? 0 : Math.floor(t * rate) % 2;
+      CD.drawWorld(ctx, W, H, d, { heroX, heroY: y, frame: fr, blink: stumble > 0 && Math.floor(t * 20) % 2, obstacles, started });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

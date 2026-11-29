@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Dino · scroll</title>
+<link rel="stylesheet" href="lib/style.css">
+<style> .track { height: 1400vh; } </style>
+</head>
+<body>
+<div class="track"></div>
+<div class="stage">
+  <canvas class="band" id="band"></canvas>
+  <div class="hint" id="hint">scroll to live</div>
+</div>
+<script src="lib/world.js"></script>
+<script src="lib/ending.js"></script>
+<script>
+(function () {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  const band = document.getElementById("band"), hint = document.getElementById("hint");
+  const ctx = band.getContext("2d");
+  let W, H, heroX, over = false, dirty = true;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = band.clientWidth; H = band.clientHeight;
+    band.width = W * dpr; band.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    heroX = Math.round(Math.min(110, W * 0.25));
+    dirty = true;
+  }
+  resize();
+  addEventListener("resize", resize);
+  addEventListener("scroll", () => (dirty = true), { passive: true });
+
+  // scroll moves along the same timeline as the runner, so later years take less scroll
+  const distNow = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return CD.clamp(scrollY / max, 0, 1) * CD.TOTAL;
+  };
+  function frame() {
+    if (!over && dirty) {
+      dirty = false;
+      const d = Math.min(distNow(), CD.TOTAL - 0.01);
+      const s = CD.stageAt(d);
+      const stride = s.sprite === "baby" ? 10 : 18;
+      CD.drawWorld(ctx, W, H, d, { heroX, heroY: 0, frame: Math.floor(d / stride) % 2, obstacles: [] });
+      hint.textContent = d < 40 ? "scroll to live" : "";
+      if (distNow() >= CD.TOTAL * 0.999) {
+        over = true;
+        document.documentElement.style.overflow = "hidden"; // no scrolling back now
+        CD.ending(band, { hero: { x: heroX + 13, y: H - 48 } });
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
