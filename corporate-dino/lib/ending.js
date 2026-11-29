@@ -293,8 +293,7 @@ question: So what was it like? What did you see?`;
       await tween(2600, (v) => (st.hood = v));
       await wait(600);
       // the intro: his lines in a bubble under him, yours in a bubble over you. Unhurried.
-      const skip = (e) => { if (e.target !== input) FAST = true; };
-      root.addEventListener("pointerdown", skip); addEventListener("keydown", skip);
+      // taps and keys never rush it; only the dev page's skip() does
       const beat = (ms) => wait(ms * (FAST ? 0.15 : 1));
       for (const line of INTRO) {
         if (line.pause) { await beat(line.pause * 1000); continue; }
@@ -307,7 +306,6 @@ question: So what was it like? What did you see?`;
         await type(b.firstChild, text, mine ? 50 : 58);
         await beat(mine ? 1500 : Math.min(3600, 1500 + text.length * 32)); // time to read, and to sit with it
       }
-      root.removeEventListener("pointerdown", skip); removeEventListener("keydown", skip);
       st.expr = "open";
       yb.classList.remove("show"); rb.classList.remove("show");
       await wait(1400);
