@@ -11,9 +11,14 @@
 
 CD.CONVERSATION = `
 reaper (open): Hey. Sit with me a minute…
+reaper (open): You can put that down now.
+you: Put what down?
+reaper (tilted): The bag. You've been carrying it since — what, twenty-two?
+reaper (soft): It got heavier every year. I watched.
+you: I didn't notice.
+pause: 1.5
 you: Is this… it?
-reaper (soft): It is. Don't worry — nobody's ever been late for this one.
-reaper (tilted): You'd be surprised how many ask for one more email first.
+reaper (soft): It is. Don't worry I'm here to guide you.
 you: Who are you?
 reaper (soft): The one at the end of every road. Not much of a job title.
 reaper (open): Here's a secret, though. I've never had a life of my own.

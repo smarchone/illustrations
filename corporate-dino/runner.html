@@ -39,6 +39,9 @@
   // life runs by itself after the first press; nothing to dodge
   let d = 0, t = 0, started = false, over = false, last = 0;
   let mult = 1, paused = false;
+  // the boss meeting: life stops for a beat while he says his line, then picks up again
+  const BOSS_AT = 0.08, BOSS_HOLD = 1.4; // where in the stage (0..1), how long (s)
+  let held = -1, hold = 0;
   CD.devPage({
     age(a) { d = CD.distAtAge(a); if (!started) press(); return CD.dev.state(); },
     speed(x) { mult = x; return `speed ×${x}`; },
@@ -65,8 +68,12 @@
     last = ts;
     const s = CD.stageAt(d);
     if (started && !over && !paused) {
-      t += dt * mult;
-      d = Math.min(CD.TOTAL, d + s.speed * dt * mult);
+      if (s.boss && held !== s.i && (d - s.d0) / (s.d1 - s.d0) >= BOSS_AT) { held = s.i; hold = BOSS_HOLD; }
+      if (hold > 0) hold -= dt * mult; // standing still: legs and road stop
+      else {
+        t += dt * mult;
+        d = Math.min(CD.TOTAL, d + s.speed * dt * mult);
+      }
       CD.audio.setSpeed(s.speed);
       if (d >= CD.TOTAL) {
         over = true;

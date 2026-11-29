@@ -22,7 +22,7 @@ question: So what was it like? What did you see?`;
     }
     return { lines, question };
   }
-  const SCRIPT = parseScript(window.CD.CONVERSATION || FALLBACK), INTRO = SCRIPT.lines, QUESTION = SCRIPT.question;
+  let INTRO, QUESTION; // read when the ending starts
   let FAST = false; // a tap or key during the intro speeds it up
 
   // ---------- the judge: words in, a face out ----------
@@ -143,6 +143,7 @@ question: So what was it like? What did you see?`;
   // ---------- the scene ----------
   // band: the life canvas, frozen as it is · opts.hero: {x, y} in band css px (dissolves last)
   CD.ending = function (band, opts = {}) {
+    ({ lines: INTRO, question: QUESTION } = parseScript(CD.CONVERSATION || FALLBACK));
     const color = document.createElement("canvas");
     color.width = band.width; color.height = band.height;
     color.getContext("2d").drawImage(band, 0, 0);
