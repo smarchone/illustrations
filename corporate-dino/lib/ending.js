@@ -171,8 +171,8 @@ question: So what was it like? What did you see?`;
       <div class="q"></div>
       <textarea rows="4" spellcheck="false" aria-label="your answer"></textarea>
       <div class="hint">Enter when you're done · Shift+Enter for a new line</div>
-      <div class="float"></div><div class="line"></div>
-      <a class="again" href="#">live again</a></div>`;
+      <div class="float"></div><div class="line"></div></div>
+      <a class="again" href="#">live again</a>`; // outside .text: centered on screen, never pushed below the fold
     document.body.appendChild(root);
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
     const $ = (s) => root.querySelector(s);

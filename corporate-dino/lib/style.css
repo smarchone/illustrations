@@ -16,7 +16,9 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 #end .float { position: absolute; left: 0; right: 0; top: 4.4em; font-size: 14px; line-height: 1.7;
   white-space: pre-wrap; color: #e8e2d4; transition: transform 6s ease-out, opacity 6s ease-in; }
 #end .line { position: absolute; left: 0; right: 0; top: 0; font-size: 16px; line-height: 1.8; color: #efe6cf; margin-top: 8px; transition: opacity 3s; }
-#end .again { display: inline-block; margin-top: 48px; color: #6f6a62; font-size: 12px; text-decoration: none; }
+#end .again { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 24px;
+  color: #8a847c; font-size: 13px; text-decoration: none; }
+#end .again:not(.show) { visibility: hidden; }
 #end .again:hover { color: #d8d2c4; }
 #end .q, #end textarea, #end .hint, #end .float, #end .line, #end .again { opacity: 0; transition: opacity 1.2s; }
 #end .float { transition: transform 6s ease-out, opacity 6s ease-in; }
@@ -51,7 +53,7 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 #lives.dawn { background: #f4f1ea; }
 #lives .head, #lives .more { text-align: center; font-size: 14px; letter-spacing: .04em; min-height: 1.4em; }
 #lives .head { padding: 22px 0 14px; }
-#lives .lanes { display: flex; flex-direction: column; gap: 8px; margin: auto 0; }
+#lives .lanes { display: flex; flex-direction: column; gap: 8px; margin: auto; width: min(760px, 100%); }
 #lives .life { position: relative; opacity: 0; transform: translateY(8px); transition: opacity 1.4s, transform 1.4s; }
 #lives .life.show { opacity: 1; transform: none; }
 #lives .life canvas { display: block; width: 100%; image-rendering: pixelated; }
@@ -59,7 +61,13 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
   background: rgba(244, 241, 234, .78); padding: 1px 6px; }
 #lives .foot { text-align: center; padding: 18px 0 26px; }
 #lives .more { font-size: 15px; color: #3b3732; }
-#lives .again { display: inline-block; margin-top: 14px; color: #8a847c; font-size: 12px; text-decoration: none;
-  opacity: 0; transition: opacity 1.2s; border-bottom: 1px solid #c9c2b8; padding-bottom: 2px; }
+#lives .again { display: inline-block; margin-top: 6px; color: #8a847c; font-size: 13px; text-decoration: none;
+  opacity: 0; transition: opacity 1.2s; padding: 12px 22px;
+  text-decoration: underline; text-decoration-color: #c9c2b8; text-underline-offset: 4px; }
 #lives .again.show { opacity: 1; }
-#lives .again:hover { color: #535353; border-color: #535353; }
+#lives .again:not(.show) { visibility: hidden; }
+#lives .foot { padding-bottom: max(26px, env(safe-area-inset-bottom)); }
+#lives .again:hover { color: #535353; text-decoration-color: #535353; }
+
+/* the play strip: full width on phones, capped on desktop */
+.stage canvas.band { width: min(960px, 100%); margin: 0 auto; }
