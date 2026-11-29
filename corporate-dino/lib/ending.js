@@ -1,32 +1,79 @@
 // Corporate Dino · the end: freeze → drain → dissolve → dark → eyes → hood → question → words → face.
 (function () {
   const CD = (window.CD = window.CD || {});
-  const QUESTION = "Tell me all about your life…\nWhat have you seen, and what have you done?";
+  const QUESTION = "So what was it like? What did you see?";
+  // the intro: Death who has never had a life, curious about the small human things.
+  // r: the reaper (with a face), y: you. It opens on "Hey. Sit with me a minute…" and ends on QUESTION.
+  const INTRO = [
+    { r: "Hey. Sit with me a minute…", e: "open" },
+    { y: "Is this… it?" },
+    { r: "It is. Don't worry — nobody's ever been late for this one.", e: "soft" },
+    { r: "You'd be surprised how many ask for one more email first.", e: "tilted" },
+    { y: "Who are you?" },
+    { r: "The one at the end of every road. Not much of a job title.", e: "soft" },
+    { r: "Here's a secret, though. I've never had a life of my own.", e: "open" },
+    { r: "I only ever get the last minute of everyone else's.", e: "closed" },
+    { r: "So I collect the small things. Coffee on a slow morning. Rain on a window. Who laughed at your jokes.", e: "tilted" },
+    { y: "I'm not sure I remember them." },
+    { r: "Most people don't, at first. Take your time — a minute is plenty, here.", e: "soft" },
+  ];
+  let FAST = false; // a tap or key during the intro speeds it up
 
   // ---------- the judge: words in, a face out ----------
+  // The reaper is a curious friend: warm, echoes a word you wrote, speaks once.
   // Swap this one function for an LLM later (window.claude in a Claude artifact).
-  // Contract: async (text) => { expression: open|soft|narrowed|closed|turned, line, pauseMs }
+  // Contract: async (text) => { expression: open|soft|narrowed|closed|turned|tilted, line, pauseMs }
   const SETS = {
-    people: "mom mother mum dad father parents parent wife husband partner kid kids son sons daughter daughters children child baby friend friends family love loved brother sister grandma grandpa grandmother grandfather dog cat home us we".split(" "),
-    seen: "sunset sunrise sea ocean mountain mountains travel travelled traveled saw seen beach stars sky rain snow music song laughed laugh laughter walk walked garden book books art".split(" "),
-    work: "vp svp director manager ceo cto promotion promoted title titles bonus salary money career office work worked job company deadline deadlines meeting meetings rich house car stock shares team boss raise".split(" "),
+    family: "mom mother mum dad father parents wife husband partner kids son daughter children brother sister grandma grandpa grandmother grandfather family".split(" "),
+    people: "friend friends love loved baby dog cat team".split(" "),
+    places: "lisbon paris rome tokyo london india japan italy greece mexico bali spain portugal iceland kyoto barcelona berlin".split(" "),
+    seen: "sunset sunrise sea ocean mountains mountain beach stars sky rain snow music song garden".split(" "),
+    titles: "vp svp ceo cto cfo director manager".split(" "),
+    work: "promotion promoted title bonus salary money career office work worked job company deadline deadlines meeting meetings house car stock shares boss raise".split(" "),
     regret: "missed miss regret regrets wish never didn't didnt lost sorry late forgot alone".split(" "),
   };
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const cap = (w) => w[0].toUpperCase() + w.slice(1);
+  const fill = (t, w) => t.replace("{}", w).replace(/^./, (c) => c.toUpperCase());
   function keywordJudge(text) {
     const words = text.toLowerCase().split(/[^a-z']+/).filter(Boolean);
-    const has = (k) => words.some((w) => SETS[k].includes(w));
-    const people = has("people"), seen = has("seen"), work = has("work"), regret = has("regret");
+    const find = (k) => words.find((w) => SETS[k].includes(w));
+    const family = find("family"), person = family || find("people"), place = find("places");
+    const sight = find("seen"), title = find("titles"), work = title || find("work"), regret = find("regret");
     const pauseMs = 1400 + Math.min(2200, words.length * 25);
-    let expression, lines;
-    if (words.length < 6) { expression = "turned"; lines = ["So few words, for so many years.", "Silence is an answer too."]; }
-    else if (people && regret) { expression = "closed"; lines = ["You remember who you missed. That is love, arriving late.", "The ones you missed are the ones you remember."]; }
-    else if (people && work) { expression = "soft"; lines = ["You carried both. That was never light.", "The work, and the people. A full life."]; }
-    else if (people || seen) { expression = "soft"; lines = ["You were here. You noticed. That counts.", "You looked up from the road. Good."]; }
-    else if (work) { expression = "narrowed"; lines = ["A long climb. I hope you saw the view.", "Titles go quiet here. Who was with you?"]; }
-    else if (regret) { expression = "closed"; lines = ["Regret means you knew what mattered."]; }
-    else { expression = "open"; lines = ["Thank you. I'll keep it for you.", "Every life sounds like this, from here."]; }
-    return { expression, line: pick(lines), pauseMs };
+    const who = family ? "your " + family : person === "friends" || person === "friend" ? "your " + person : person;
+    let expression, line;
+    if (words.length < 6) {
+      expression = "turned";
+      line = pick(["Short version, huh? It always goes faster than people think.", "That's all? Ah… I know. It goes fast."]);
+    } else if (person && regret) {
+      expression = "closed";
+      line = fill(pick(["{}… you still carry that. That's love, arriving late.", "{}. You still think about it, don't you?"]), who);
+    } else if (place) {
+      expression = "tilted";
+      line = fill(pick(["{}, huh? I'd have liked to see that.", "{}… tell me it was worth stopping for."]), cap(place));
+    } else if (person && work) {
+      expression = "soft";
+      line = fill(pick(["A whole career and {}? You carried a lot, friend.", "The work, and {}. That's a full life."]), who);
+    } else if (person) {
+      expression = "soft";
+      line = fill(pick(["{}… I bet that's the part you'd keep.", "{}. Yeah. That's the good stuff."]), who);
+    } else if (sight) {
+      expression = "tilted";
+      line = fill(pick(["The {}… tell me it was worth stopping for.", "A {}, huh? Those never get old."]), sight);
+    } else if (work) {
+      expression = "tilted";
+      line = title
+        ? fill(pick(["{}! Long climb. Was the view good from up there?", "{}, huh? And who did you celebrate with?"]), title.length <= 3 ? title.toUpperCase() : cap(title))
+        : pick(["All that work… what did you love about it?", "Busy life. Did any of it make you laugh?"]);
+    } else if (regret) {
+      expression = "closed";
+      line = "We all carry something. Yours says what mattered.";
+    } else {
+      expression = "open";
+      line = pick(["Huh. Never heard it told quite like that. Thank you.", "I'll remember that one. Truly."]);
+    }
+    return { expression, line, pauseMs };
   }
   CD.judge = async (text) => keywordJudge(text);
 
@@ -61,8 +108,10 @@
     narrowed: { pat: ["...", "###"], alpha: 1 },
     closed:   { pat: ["...", "###"], alpha: 0.3 },
     turned:   { pat: ["##.", "##."], alpha: 0.8, dx: -2, one: true },
+    tilted:   { pat: ["###", "###"], alpha: 1, raise: [0, -1], tilt: 1 }, // hood tips, one eye up: curious
   };
   const EYES = [16, 21], EYE_Y = 14;
+  const SCYTHE = new Set(["#4d4a45", "#8a867e", "#6e6a63"]); // the scythe stays still when the hood tilts
 
   // ---------- timing helpers ----------
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -80,7 +129,8 @@
     el.textContent = "";
     for (const ch of text) {
       el.textContent += ch;
-      await wait(ch === "\n" || ch === "…" ? ms * 10 : ms);
+      if (/\S/.test(ch) && CD.audio) CD.audio.blip();
+      await wait((ch === "\n" || ch === "…" ? ms * 10 : ms) * (FAST ? 0.12 : 1));
     }
   }
 
@@ -110,7 +160,8 @@
 
     const root = document.createElement("div");
     root.id = "end";
-    root.innerHTML = `<canvas></canvas><div class="text">
+    root.innerHTML = `<canvas></canvas><div class="bubble you"><span></span></div><div class="text">
+      <div class="bubble reaper"><span></span></div>
       <div class="q"></div>
       <textarea rows="4" spellcheck="false" aria-label="your answer"></textarea>
       <div class="hint">Enter when you're done · Shift+Enter for a new line</div>
@@ -119,10 +170,10 @@
     document.body.appendChild(root);
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
     const $ = (s) => root.querySelector(s);
-    const textBox = $(".text"), q = $(".q"), input = $("textarea"), hint = $(".hint");
+    const rb = $(".bubble.reaper"), yb = $(".bubble.you"), textBox = $(".text"), q = $(".q"), input = $("textarea"), hint = $(".hint");
     const float = $(".float"), line = $(".line"), again = $(".again");
 
-    const st = { gray: 0, bg: 0, dissolve: 0, band: true, eyes: 0, hood: 0, dip: 0, eyeDim: 1, expr: "open" };
+    const st = { gray: 0, bg: 0, dissolve: 0, band: true, eyes: 0, hood: 0, dip: 0, eyeDim: 1, expr: "open", me: 1 };
     let W, H, S, ox, oy;
     function resize() {
       const dpr = window.devicePixelRatio || 1;
@@ -134,7 +185,12 @@
       ox = Math.round(W / 2 - (RW * S) / 2);
       oy = Math.round(H * 0.06);
       textBox.style.top = oy + RH * S + 22 + "px";
+      me.ps = Math.max(3, Math.round(S * 0.75));
+      me.x = Math.round(Math.max(24, W * 0.1)); me.base = H - 34;
+      yb.style.left = me.x - 6 + "px";
+      yb.style.bottom = H - me.base + me.rows.length * me.ps + 14 + "px";
     }
+    const me = { rows: CD.SPR ? CD.SPR.old[0] : [] };
     resize();
     addEventListener("resize", resize);
 
@@ -157,7 +213,14 @@
       const y0 = oy + Math.round(st.dip * S);
       if (st.hood > 0) {
         ctx.globalAlpha = st.hood;
-        for (const [x, y, c] of ROBE) { ctx.fillStyle = c; ctx.fillRect(ox + x * S, y0 + y * S, S, S); }
+        const tilt = EXPR[st.expr].tilt || 0;
+        for (const [x, y, c] of ROBE) { ctx.fillStyle = c; ctx.fillRect(ox + (x + (y < 22 && !SCYTHE.has(c) ? tilt : 0)) * S, y0 + y * S, S, S); }
+        ctx.globalAlpha = st.hood * 0.9 * st.me; // you, at the bottom left, facing him
+        me.rows.forEach((row, r) => [...row].forEach((ch, c) => {
+          if (ch === ".") return;
+          ctx.fillStyle = CD.PAL[ch];
+          ctx.fillRect(me.x + c * me.ps, me.base - (me.rows.length - r) * me.ps, me.ps, me.ps);
+        }));
       }
       if (st.eyes > 0) {
         const e = EXPR[st.expr], pulse = 0.8 + 0.2 * Math.sin((now / 1000) * Math.PI); // ~0.5 Hz
@@ -167,7 +230,7 @@
         EYES.forEach((ex, i) => {
           if (e.one && i === 1) return;
           e.pat.forEach((row, ry) => [...row].forEach((ch, rx) => {
-            if (ch === "#") ctx.fillRect(ox + (ex + rx + (e.dx || 0)) * S, y0 + (EYE_Y + ry) * S, S, S);
+            if (ch === "#") ctx.fillRect(ox + (ex + rx + (e.dx || 0) + (e.tilt || 0)) * S, y0 + (EYE_Y + ry + (e.raise ? e.raise[i] : 0)) * S, S, S);
           }));
         });
         ctx.shadowBlur = 0;
@@ -196,10 +259,15 @@
       await type(line, verdict.line, 65);
       await wait(7000);
       line.classList.add("fade");
+      if (CD.audio) CD.audio.drone(false);
       await tween(3500, (v) => { st.hood = v; st.eyes = v; }, 1, 0);
       await wait(1500);
       again.classList.add("show");
     }
+    if (CD.devPage) CD.devPage({
+      skip() { FAST = true; return "skipping the intro"; },
+      answer(text) { input.value = text; submit(); return "said it"; },
+    });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); }
     });
@@ -212,10 +280,30 @@
       await tween(3200, (v) => (st.dissolve = v));
       st.band = false;
       await wait(1400);
+      if (CD.audio) CD.audio.drone(true);
       await tween(2200, (v) => (st.eyes = v));
       await wait(800);
       await tween(2600, (v) => (st.hood = v));
       await wait(600);
+      // the intro: his lines in a bubble under him, yours in a bubble over you. Unhurried.
+      const skip = (e) => { if (e.target !== input) FAST = true; };
+      root.addEventListener("pointerdown", skip); addEventListener("keydown", skip);
+      const beat = (ms) => wait(ms * (FAST ? 0.15 : 1));
+      for (const line of INTRO) {
+        const mine = !!line.y, b = mine ? yb : rb, other = mine ? rb : yb, text = mine ? line.y : line.r;
+        if (mine) await beat(700); // a breath before you answer
+        other.classList.add("dim");
+        b.classList.remove("dim");
+        b.classList.add("show");
+        if (line.e) st.expr = line.e;
+        await type(b.firstChild, text, mine ? 50 : 58);
+        await beat(mine ? 1500 : Math.min(3600, 1500 + text.length * 32)); // time to read, and to sit with it
+      }
+      root.removeEventListener("pointerdown", skip); removeEventListener("keydown", skip);
+      st.expr = "open";
+      yb.classList.remove("show"); rb.classList.remove("show");
+      await wait(1400);
+      rb.style.display = "none";
       q.classList.add("show");
       await type(q, QUESTION, 45);
       await wait(500);

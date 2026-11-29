@@ -2,9 +2,9 @@
 > surfaces, feel and user-facing wording; today: the reaper scene
 
 ## reaper-scene-minimal-weight
-The ending is a full animated sequence with the weight of the end, but minimal: freeze → grayscale → dissolve (person last) → black → eyes → hood → question typed → words float up → face → line → fade. Black, one gray figure, one light (the eyes); silence. Expressions use eyes + hood only, no skull face.
+The ending is a full animated sequence with the weight of the end, but minimal: freeze → grayscale → dissolve (person last) → black → eyes → hood → scripted intro (pm/ui#reaper-intro) → question typed → words float up → face → line → fade. Black, one gray figure, one light (the eyes); sound per pm/ui#audio-chiptune (drone + letter blips). Expressions use eyes + hood only, no skull face.
 - why: "full on experience… keep it minimal"
-- not: jump-scare or cartoon skull (breaks the weight)
+- not: jump-scare or cartoon skull (breaks the weight) · question right after the hood (replaced 2026-11-30: intro first) · silence (replaced 2026-11-30: late-90s drone + blips)
 - serves: pm/product#reaper-free-text · code: corporate-dino/lib/ending.js, corporate-dino/lib/style.css · by: dev · 2026-11-30
 
 ## mirror-not-grade
@@ -18,7 +18,25 @@ The hero starts with ~6 twinkling sparkle pixels; they fade as the bag fills, do
 - serves: pm/product#regret-bag-no-choice · code: corporate-dino/lib/world.js · by: dev · 2026-11-30
 
 ## reaper-curious-friend
-The reaper speaks like a curious friend. Question: "Hey. Sit with me a minute… So what was it like? What did you see?". The line is warm, echoes a word from the answer (known word lists only), may end on a rhetorical question; still speaks once. Uses the tilted expression when curious.
+The reaper speaks like a curious friend. Opening line "Hey. Sit with me a minute…" starts the intro (pm/ui#reaper-intro); the question is "So what was it like? What did you see?". The line is warm, echoes a word from the answer (known word lists only), may end on a rhetorical question; still speaks once. Uses the tilted expression when curious.
 - why: visuals carry the weight, words carry warmth; people open up to a friend
-- not: a judge's voice (reads as a verdict)
+- not: a judge's voice (reads as a verdict) · opening + question as one block (replaced 2026-11-30: split around the intro)
 - serves: pm/ui#mirror-not-grade · pm/product#no-followup-chat-v1 · ceo/business#hindsight-not-judgment · code: corporate-dino/lib/ending.js · by: dev · 2026-11-30
+
+## audio-chiptune
+Run: a synthesized 8-bit loop whose tempo follows run speed (~80 → 160 bpm). Reaper scene: run music cuts at the freeze; a low drone fades in with the eyes; a soft blip per typed letter of the question and the line (late-90s RPG); drone fades with the figure. Small mute toggle in the corner.
+- why: music for the run; late-90s game sounds when the reaper speaks
+- not: silence at the end (replaced) · audio files (arch/architecture#static-no-build) · thud on missed moments (replaced 2026-11-30: distracting)
+- serves: pm/product#runner-life-band · pm/ui#reaper-scene-minimal-weight · code: corporate-dino/lib/audio.js · by: dev+agent · 2026-11-30
+
+## suburb-town-city
+Scenery follows the stage of life: suburbs (houses with yards, trees in ones and threes, fences, benches in retirement) before 17 and from 62; a town (low apartments, shops, trees) at university; the city (blocks of 1–4 mixed towers/offices/apartments/shops, lamps, a faint far skyline) from 22 to 62. Uneven spacing and heights throughout.
+- why: the career is urban, childhood and retirement are not; uniform props felt flat
+- not: uniform props every 90–260px (replaced 2026-11-30)
+- serves: pm/product#runner-life-band · code: corporate-dino/lib/world.js · by: dev+agent · 2026-11-30
+
+## reaper-intro
+After the hood appears, a scripted intro plays before the text box, comic-style: the reaper's lines in a bubble under him, "your" few lines in a bubble over a small figure of you at the bottom left (the speaker not talking dims); unhurried: ~58ms a letter, a breath before you answer, 1.5–3.6s to read each line; the reaper is Death who has never had a life, curious about the small human things (spirit of Meet Joe Black, original lines). It opens on "Hey. Sit with me a minute…" and ends on the question "So what was it like? What did you see?". Eyes change per line; a tap or key speeds it up. Never mentions the bag or choices.
+- why: an engaging way in before the player has to write
+- not: one stacked list of lines, you in gray italics, quick pauses (replaced 2026-11-30: felt rushed; speakers blurred)
+- serves: pm/product#reaper-free-text · pm/ui#reaper-curious-friend · code: corporate-dino/lib/ending.js · by: dev+agent · 2026-11-30

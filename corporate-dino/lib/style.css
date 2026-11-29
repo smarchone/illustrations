@@ -26,3 +26,20 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 #end .fade { opacity: 0 !important; transition: opacity 2.5s; }
 #end textarea:not(.show) { visibility: hidden; }
 #end .float.show:not(.rise) { transition: opacity .6s; }
+
+.mute { position: fixed; right: 14px; bottom: 12px; z-index: 20; background: none; border: 0; cursor: pointer;
+  font: 11px ui-monospace, Menlo, Consolas, monospace; color: #8a847c; padding: 4px 6px; }
+.mute:hover { color: #535353; }
+
+#end .bubble { position: relative; opacity: 0; transition: opacity .9s; font-size: 14px; line-height: 1.6; padding: 10px 16px;
+  max-width: 560px; margin: 0 auto; box-sizing: border-box; min-height: 2.6em; }
+#end .bubble.show { opacity: 1; }
+#end .bubble.show.dim { opacity: .35; }
+#end .bubble.reaper { border: 2px solid #8a847c; color: #efe6cf; background: #0b0a09; text-align: center; }
+#end .bubble.reaper::after { content: ""; position: absolute; left: 50%; top: -9px; margin-left: -6px; width: 10px; height: 10px;
+  background: #0b0a09; border-left: 2px solid #8a847c; border-top: 2px solid #8a847c; transform: rotate(45deg); }
+#end .bubble.you { position: absolute; max-width: min(340px, 60vw); background: #efe6cf; color: #1d1b18; font-style: italic;
+  text-align: left; z-index: 2; }
+#end .bubble.you::after { content: ""; position: absolute; left: 18px; bottom: -8px; width: 12px; height: 12px; background: #efe6cf;
+  transform: rotate(45deg); }
+#end .bubble span { white-space: pre-wrap; }

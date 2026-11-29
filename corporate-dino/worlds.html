@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Dino · parallel worlds</title>
+<link rel="stylesheet" href="lib/style.css">
+<style>
+  body { padding: 14px 0 40px; }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 0 16px 10px; font-size: 12px; position: sticky; top: 0;
+    background: #f4f1ea; z-index: 5; padding-top: 6px; }
+  .bar button { font: inherit; background: none; border: 1px solid #c9c2b8; padding: 4px 10px; cursor: pointer; color: #535353; }
+  .bar button.on { border-color: #535353; }
+  .bar input[type=range] { flex: 1; max-width: 520px; }
+  .bar .age { min-width: 210px; }
+  .world { margin: 0 0 14px; }
+  .world h2 { font-size: 12px; font-weight: normal; margin: 0 16px 4px; display: flex; gap: 10px; align-items: baseline; }
+  .world h2 b { font-weight: 600; letter-spacing: .04em; }
+  .world h2 span { opacity: .55; }
+  .world h2 code { margin-left: auto; opacity: .4; font-size: 11px; }
+  canvas.band { height: 150px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="play">▶ play</button>
+  <button id="restart">↺</button>
+  <span>speed</span>
+  <button class="spd on" data-r="1">1×</button><button class="spd" data-r="2">2×</button><button class="spd" data-r="4">4×</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="age">
+  <span class="age" id="age"></span>
+</div>
+<div id="worlds"></div>
+
+<script src="lib/world.js"></script>
+<script src="lib/audio.js"></script>
+<script src="worlds/_registry.js"></script>
+<script src="worlds/index.js"></script>
+<script>
+(function () {
+  // one clock for every world: the same moment of life in each band
+  const root = document.getElementById("worlds");
+  const bands = CD.worlds.map((w, i) => {
+    const el = document.createElement("section");
+    el.className = "world";
+    el.innerHTML = `<h2><b>${i + 1} · ${w.name}</b><span>${w.note || ""}</span><code>worlds/${CD.WORLD_FILES[i]}.js</code></h2><canvas class="band"></canvas>`;
+    root.appendChild(el);
+    return { w, cv: el.querySelector("canvas") };
+  });
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    for (const b of bands) {
+      b.W = b.cv.clientWidth; b.H = b.cv.clientHeight;
+      b.cv.width = b.W * dpr; b.cv.height = b.H * dpr;
+      b.ctx = b.cv.getContext("2d");
+      b.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      b.ctx.imageSmoothingEnabled = false;
+    }
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  const $ = (id) => document.getElementById(id);
+  let d = 0, t = 0, rate = 1, playing = false, last = 0;
+  const setPlaying = (on) => {
+    playing = on;
+    $("play").textContent = on ? "❚❚ pause" : "▶ play";
+    CD.audio.start(); CD.audio.music(on);
+  };
+  $("play").onclick = () => setPlaying(!playing);
+  $("restart").onclick = () => { d = 0; t = 0; };
+  document.querySelectorAll(".spd").forEach((b) => (b.onclick = () => {
+    rate = +b.dataset.r;
+    document.querySelectorAll(".spd").forEach((x) => x.classList.toggle("on", x === b));
+  }));
+  $("scrub").oninput = (e) => { d = (e.target.value / 1000) * CD.TOTAL; };
+  addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); setPlaying(!playing); } });
+
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
+    last = ts;
+    const s = CD.stageAt(d);
+    if (playing) {
+      t += dt * rate;
+      d = Math.min(CD.TOTAL - 0.01, d + s.speed * dt * rate);
+      CD.audio.setSpeed(s.speed);
+      if (d >= CD.TOTAL - 0.01) setPlaying(false);
+      $("scrub").value = Math.round((d / CD.TOTAL) * 1000);
+    }
+    $("age").textContent = `${s.title} · age ${Math.floor(CD.ageAt(d))}`;
+    const rateHz = s.sprite === "carried" || s.sprite === "old" ? 5 : 8;
+    const fr = playing ? Math.floor(t * rateHz) % 2 : 0;
+    for (const b of bands) {
+      const heroX = Math.round(Math.min(110, b.W * 0.25));
+      CD.drawWorld(b.ctx, b.W, b.H, d, { heroX, frame: fr, started: true, time: ts / 1000, world: b.w });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
