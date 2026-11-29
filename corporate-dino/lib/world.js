@@ -371,13 +371,15 @@
     ctx.globalAlpha = 1;
 
     // the boss walks in, keeps pace, congratulates, and falls behind
+    // (fractions of the stage: in by 0.04, talks until BOSS_GO, gone by BOSS_GO + 0.08)
+    const BOSS_GO = 0.4;
     let bubble = null;
-    if (s.boss && f < 0.3) {
-      const enter = clamp((0.04 - f) / 0.04, 0, 1), leave = clamp((f - 0.22) / 0.08, 0, 1);
+    if (s.boss && f < BOSS_GO + 0.08) {
+      const enter = clamp((0.04 - f) / 0.04, 0, 1), leave = clamp((f - BOSS_GO) / 0.08, 0, 1);
       const bx = o.heroX + 30 + enter * W - leave * (o.heroX + 80);
       const hair = ["#3b2f2a", "#8a6a4a", "#222", "#6b4a3a", "#b0a89c", "#c4c0b8", "#888"][s.i % 7];
       CD.drawSprite(ctx, SPR.suit[o.frame], bx, gy, { h: hair, j: "#2a2f38", t: "#3f6aa8" });
-      if (f > 0.04 && f < 0.22) bubble = { x: bx, text: s.boss };
+      if (f > 0.04 && f < BOSS_GO) bubble = { x: bx, text: s.boss };
     }
 
     if (HK.road) HK.road(env);
