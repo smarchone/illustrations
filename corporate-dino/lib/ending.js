@@ -1,22 +1,28 @@
 // Corporate Dino · the end: freeze → drain → dissolve → dark → eyes → hood → question → words → face.
 (function () {
   const CD = (window.CD = window.CD || {});
-  const QUESTION = "So what was it like? What did you see?";
-  // the intro: Death who has never had a life, curious about the small human things.
-  // r: the reaper (with a face), y: you. It opens on "Hey. Sit with me a minute…" and ends on QUESTION.
-  const INTRO = [
-    { r: "Hey. Sit with me a minute…", e: "open" },
-    { y: "Is this… it?" },
-    { r: "It is. Don't worry — nobody's ever been late for this one.", e: "soft" },
-    { r: "You'd be surprised how many ask for one more email first.", e: "tilted" },
-    { y: "Who are you?" },
-    { r: "The one at the end of every road. Not much of a job title.", e: "soft" },
-    { r: "Here's a secret, though. I've never had a life of my own.", e: "open" },
-    { r: "I only ever get the last minute of everyone else's.", e: "closed" },
-    { r: "So I collect the small things. Coffee on a slow morning. Rain on a window. Who laughed at your jokes.", e: "tilted" },
-    { y: "I'm not sure I remember them." },
-    { r: "Most people don't, at first. Take your time — a minute is plenty, here.", e: "soft" },
-  ];
+  // the conversation lives in conversation.js (a screenplay you can edit); this is the fallback
+  const FALLBACK = `
+reaper (open): Hey. Sit with me a minute…
+question: So what was it like? What did you see?`;
+  // parse "reaper (face): …", "you: …", "pause: 2", "question: …", "# note"
+  function parseScript(text) {
+    const lines = [], FACES = ["open", "soft", "tilted", "closed", "narrowed", "turned"];
+    let question = "So what was it like? What did you see?";
+    for (const raw of text.split("\n")) {
+      const l = raw.trim();
+      if (!l || l.startsWith("#")) continue;
+      const m = l.match(/^(reaper|you|pause|question)\s*(?:\((\w+)\))?\s*:\s*(.*)$/i);
+      if (!m) { console.warn("conversation.js: skipped a line I couldn't read →", l); continue; }
+      const [, who, face, say] = m, k = who.toLowerCase();
+      if (k === "question") question = say;
+      else if (k === "pause") lines.push({ pause: parseFloat(say) || 1 });
+      else if (k === "you") lines.push({ y: say });
+      else lines.push({ r: say, e: FACES.includes((face || "").toLowerCase()) ? face.toLowerCase() : null });
+    }
+    return { lines, question };
+  }
+  const SCRIPT = parseScript(window.CD.CONVERSATION || FALLBACK), INTRO = SCRIPT.lines, QUESTION = SCRIPT.question;
   let FAST = false; // a tap or key during the intro speeds it up
 
   // ---------- the judge: words in, a face out ----------
@@ -271,7 +277,7 @@
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); }
     });
-    again.addEventListener("click", (e) => { e.preventDefault(); (opts.onRestart || (() => location.reload()))(); });
+    again.addEventListener("click", (e) => { e.preventDefault(); (opts.onRestart || CD.lives || (() => location.reload()))(); }); // other lives first (lives.js), then a new one
 
     (async function run() {
       await tween(2200, (v) => (st.gray = v));
@@ -290,6 +296,7 @@
       root.addEventListener("pointerdown", skip); addEventListener("keydown", skip);
       const beat = (ms) => wait(ms * (FAST ? 0.15 : 1));
       for (const line of INTRO) {
+        if (line.pause) { await beat(line.pause * 1000); continue; }
         const mine = !!line.y, b = mine ? yb : rb, other = mine ? rb : yb, text = mine ? line.y : line.r;
         if (mine) await beat(700); // a breath before you answer
         other.classList.add("dim");

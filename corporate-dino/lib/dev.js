@@ -14,11 +14,13 @@
         "CD.dev.end()           jump to the reaper",
         "CD.dev.skip()          speed through the reaper's intro",
         "CD.dev.answer('...')   type and submit an answer to the reaper",
+        "CD.dev.lives()         skip to the other lives (after the reaper)",
         "CD.dev.state()         where you are",
       ].join("\n"));
     },
     worlds: () => CD.worlds.map((w, i) => `${i + 1} · ${w.id}${w === CD.current ? "  ← now" : ""}`).join("\n"),
     world(w) { const f = pickWorld(w); if (!f) return "no such world · " + CD.dev.worlds(); CD.current = f; return f.name; },
+    lives: () => (CD.lives ? (CD.lives(), "other lives") : "not on this page"),
     skip: () => "the reaper isn't here yet",
     answer: () => "the reaper isn't here yet",
   };
