@@ -99,4 +99,17 @@
     button.blur();
   });
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(button));
+
+  // iOS: play through the ringer/silent switch like a game, not like a notification
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+
+  // On touch screens pointerdown doesn't unlock sound; the finger lifting (touchend/click) does.
+  // So keep retrying on those until the context is actually running.
+  const unlock = () => {
+    if (!ac) return; // nothing asked for sound yet
+    const done = () => ["touchend", "click", "keydown"].forEach((t) => removeEventListener(t, unlock, true));
+    if (ac.state === "running") return done();
+    ac.resume().then(() => { if (ac.state === "running") done(); }, () => {});
+  };
+  ["touchend", "click", "keydown"].forEach((t) => addEventListener(t, unlock, true));
 })();

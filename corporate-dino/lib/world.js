@@ -434,17 +434,18 @@
       ctx.globalAlpha = 1;
     }
 
-    if (bubble) { // pixel speech bubble above the boss
+    if (bubble) { // pixel speech bubble above the boss, opening rightward (away from the hero)
       ctx.font = "11px ui-monospace, Menlo, Consolas, monospace";
       const tw = Math.ceil(ctx.measureText(bubble.text).width), bw = tw + 12, bh = 18;
-      const bx = Math.round(bubble.x + 14 - bw / 2), by = gy - 16 * P - bh - 10;
+      const head = Math.round(bubble.x + 14); // the boss's head, where the tail points
+      const bx = Math.round(Math.max(head - 14, Math.min(W - bw - 4, head - 8))), by = gy - 16 * P - bh - 10;
       ctx.fillStyle = "#535353";
       ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
       ctx.fillStyle = "#fbf8f1";
       ctx.fillRect(bx, by, bw, bh);
-      ctx.fillStyle = "#535353";
-      ctx.fillRect(bx + 10, by + bh + 1, P, P);
-      ctx.fillRect(bx + 10 + P, by + bh + 1 + P, P, P);
+      ctx.fillStyle = "#535353"; // tail: steps down onto the boss's head
+      ctx.fillRect(head, by + bh + 1, P, P);
+      ctx.fillRect(head, by + bh + 1 + P, P, P);
       ctx.fillText(bubble.text, bx + 6, by + 4);
     }
   };
