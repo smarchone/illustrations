@@ -81,7 +81,7 @@
       const rate = s.sprite === "carried" || s.sprite === "old" ? 5 : 8;
       const fr = started ? Math.floor(t * rate) % 2 : 0;
       CD.drawWorld(ctx, W, H, d, { heroX, frame: fr, started, time: ts / 1000, world: CD.current });
-      fork(d, ts / 1000);
+      fork(d, ts / 1000, heroX);
     }
     requestAnimationFrame(frame);
   }

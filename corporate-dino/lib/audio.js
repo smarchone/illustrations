@@ -31,18 +31,25 @@
     }
   }
 
+  // the corner button says what is true: sound waiting for a gesture, on, or off
+  function label() { button.textContent = !ac || ac.state !== "running" ? "♪ tap for sound" : muted ? "♪ off" : "♪ on"; }
   const audio = {
     start() {
-      if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+      // before the page has had a real gesture, touching audio only earns a console warning; wait
+      const ua = navigator.userActivation;
+      if (ua && !ua.hasBeenActive) return;
+      if (ac) { if (ac.state === "suspended") ac.resume().then(label); return; }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ac = new AC();
       master = ac.createGain();
       master.gain.value = muted ? 0 : 1;
       master.connect(ac.destination);
-      button.textContent = muted ? "♪ off" : "♪ on";
+      label();
+      ac.onstatechange = label;
       if (wanted) audio.music(true);
     },
+    running: () => !!ac && ac.state === "running",
     music(on) { // remembers the wish; plays once sound is allowed
       wanted = on;
       if (!ac) return;
@@ -92,10 +99,10 @@
   button.addEventListener("pointerdown", (e) => e.stopPropagation());
   button.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (!ac) { audio.start(); muted = false; }
+    if (!ac || ac.state !== "running") { muted = false; audio.start(); }
     else muted = !muted;
     if (master) master.gain.value = muted ? 0 : 1;
-    button.textContent = muted ? "♪ off" : "♪ on";
+    label();
     button.blur();
   });
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(button));

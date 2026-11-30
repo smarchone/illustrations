@@ -1,7 +1,7 @@
 # PM · product
 ## Brief
 - core loop: a pixel human runs a life in a narrow band, baby → retired, speeding up with promotions (pm/product#runner-life-band); two modes, run or scroll (pm/product#two-modes-run-and-scroll)
-- the weight: skipped events fill a growing bag, no choice (pm/product#regret-bag-no-choice); the bag grows silently (pm/product#silent-bag); others run the same road (pm/product#other-runners-silhouettes); sparkle fades (pm/ui#sparkle-fades-with-regret); the boss congratulates as the stone drops (pm/product#boss-congrats)
+- the weight: skipped events fill a growing bag, no choice (pm/product#regret-bag-no-choice); the bag grows silently (pm/product#silent-bag); others run the same road (pm/product#other-runners-silhouettes); sparkle fades (pm/ui#sparkle-fades-with-regret); the boss congratulates as the stone drops (pm/product#boss-congrats); a parallel world shows another you who stayed (pm/product#fork-at-each-regret)
 - the moment: the reaper talks you in (pm/ui#reaper-intro), asks, the player types freely, the reaper reacts once (pm/product#reaper-free-text · pm/ui#reaper-scene-minimal-weight)
 - each life: one random world (pm/product#random-world)
 - non-goals: game over, obstacles (pm/product#auto-run-no-obstacles) · choice logs (pm/product#reaper-free-text) · follow-up chat in v1 (pm/product#no-followup-chat-v1) · bag changing play (pm/product#bag-visual-only) · bag in the reaper scene (pm/product#reaper-ignores-bag)
@@ -79,7 +79,13 @@ Other people run the same road as dark silhouettes at the hero's life stage, alw
 - serves: pm/product#runner-life-band · code: corporate-dino/lib/world.js · by: dev+agent · 2026-11-30
 
 ## random-world
-Each life (runner or scroll) plays in one world picked at random from: Baseline (as built) · Color drains (each regret takes color out of the whole world, up to 95%) · Seasons (life as a year: spring blossoms <17, summer <30, autumn leaves falling <62, winter snow after) · Birds (a flock of 9 over childhood; one leaves with each regret; one stays). Nothing tells the player which world they got.
+Each life (runner or scroll) plays in one world picked at random from: Baseline (as built) · Color drains (each regret takes color out of the whole world, up to 95%) · Seasons (life as a year: spring blossoms <17, summer <30, autumn leaves falling <62, winter snow after). In every world a flock of 9 flies over childhood; one leaves with each regret; one stays. Nothing tells the player which world they got.
 - why: chosen from parallel worlds; every life feels a little different
-- not: day & night · weather · others living · office days · other you · pulse · tunnel vision · notifications · hourglass · paycheck · one long day · concrete · old photograph · wildflowers · kite · long shadow · fireflies · after the rain (all tried side by side and rejected 2026-11-30)
-- serves: pm/product#runner-life-band · code: corporate-dino/worlds/** · by: dev · 2026-11-30
+- not: day & night · weather · others living · office days · other you · pulse · tunnel vision · notifications · hourglass · paycheck · one long day · concrete · old photograph · wildflowers · kite · long shadow · fireflies · after the rain (all tried side by side and rejected 2026-11-30) · Birds as its own world (replaced 2026-11-30: birds belong in every life)
+- serves: pm/product#runner-life-band · code: corporate-dino/worlds/**, corporate-dino/lib/world.js · by: dev · 2026-11-30
+
+## fork-at-each-regret
+At each skipped event a parallel world opens in a 120px strip 14–64px off the road (as far as the screen allows), joined to the hero by a dashed thread; above or below, alternating, first side random per life. Another you (shirt, not suit), full sparkle, no bag, lives two moments of the missed life, full of its people: beach · fire (friends); wedding · dancing (wedding); tiled street · coffee (Lisbon); front row · ice cream (recital); family dinner · Sunday coffee with Mom (dinner); the party · his old stories (Dad's 80th); first bike ride · kite (kids). Caption "another you" + the moment. Opens on passing the event, stays 0.85 of the stage; distance-timed (scroll rewinds it). The main life still runs past; the bag still grows. Full color in every world.
+- why: show what the skipped event would have been, beside the life that skipped it; people make the loss felt
+- not: stopping the run to do it (breaks pm/product#regret-bag-no-choice) · one small static scene with hearts (replaced 2026-11-30: too vague) · strip right on top of the road (replaced 2026-11-30: cluttered)
+- serves: pm/product#regret-bag-no-choice · code: corporate-dino/lib/fork.js · by: dev · 2026-11-30

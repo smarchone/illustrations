@@ -299,6 +299,25 @@
   });
   const SIL = Object.fromEntries([..."hgsEycjtpkbmdra"].map((c) => [c, "#4a4642"])); // silhouette palette
 
+  // a flock flies over you as a child; with every regret one bird leaves; one stays to the end.
+  // Part of every world (it was its own world, Birds, until 2026-11-30).
+  const FLOCK = 9;
+  function birds(e) {
+    const c = e.ctx, gone = e.regrets * ((FLOCK - 1) / EVENTS.length), left = Math.max(1, Math.round(FLOCK - gone));
+    c.fillStyle = HK.text ? HK.text("#4a4642") : "#4a4642";
+    for (let i = 0; i < FLOCK; i++) {
+      const away = i >= left ? clamp(gone - (FLOCK - 1 - i), 0, 1) : 0;
+      if (away >= 1) continue;
+      const bx = e.W * 0.35 + ((i * 37) % 120) - 60 + Math.sin(e.T * 0.7 + i) * 18 + away * e.W, by = 30 + ((i * 23) % 40) + Math.cos(e.T * 0.9 + i) * 5 - away * 30;
+      const up = Math.floor(e.T * 4 + i) % 2;
+      c.globalAlpha = 0.75 * (1 - away);
+      c.fillRect(Math.round(bx), Math.round(by), P, P);
+      c.fillRect(Math.round(bx - 2 * P), Math.round(by - (up ? P : 0)), 2 * P, 2);
+      c.fillRect(Math.round(bx + P), Math.round(by - (up ? P : 0)), 2 * P, 2);
+    }
+    c.globalAlpha = 1;
+  }
+
   // ---------- one frame of a life ----------
   // o: { heroX, frame (0|1), started, time, world }
   // world hooks (all optional), each gets env = { ctx, W, H, d, cam, gy, heroX, T, s, age, f, sky }:
@@ -339,6 +358,7 @@
       const x = ((((i * 137 - cam) % span) + span) % span) - 20;
       ctx.fillRect(Math.round(x), gy + 6 + (i % 4) * 4, ((i % 3) + 1) * P, 2);
     }
+    birds(env);
     if (HK.behind) HK.behind(env);
 
     // skipped events: little scenes beside the road, caption under the road; it fades gray once passed

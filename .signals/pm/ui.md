@@ -2,9 +2,9 @@
 > surfaces, feel and user-facing wording; today: the reaper scene
 
 ## reaper-scene-minimal-weight
-The ending is a full animated sequence with the weight of the end, but minimal: freeze → grayscale → dissolve (person last) → black → eyes → hood → scripted intro (pm/ui#reaper-intro) → question typed → words float up → face → line → fade. Black, one gray figure, one light (the eyes); sound per pm/ui#audio-chiptune (drone + letter blips). Expressions use eyes + hood only, no skull face.
+The ending is a full animated sequence with the weight of the end, but minimal: freeze → grayscale → dissolve (person last) → black → eyes → hood → scripted intro (pm/ui#reaper-intro) → question typed → words float up → face → line → fade → the other lives open by themselves. Black, one gray figure, one light (the eyes); sound per pm/ui#audio-chiptune (drone + letter blips). Expressions use eyes + hood only, no skull face.
 - why: "full on experience… keep it minimal"
-- not: jump-scare or cartoon skull (breaks the weight) · question right after the hood (replaced 2026-11-30: intro first) · silence (replaced 2026-11-30: late-90s drone + blips)
+- not: jump-scare or cartoon skull (breaks the weight) · question right after the hood (replaced 2026-11-30: intro first) · silence (replaced 2026-11-30: late-90s drone + blips) · "live again" link on the dark screen (replaced 2026-11-30: straight to the other lives)
 - serves: pm/product#reaper-free-text · code: corporate-dino/lib/ending.js, corporate-dino/lib/style.css · by: dev · 2026-11-30
 
 ## mirror-not-grade
@@ -24,7 +24,7 @@ The reaper speaks like a curious friend. Opening line "Hey. Sit with me a minute
 - serves: pm/ui#mirror-not-grade · pm/product#no-followup-chat-v1 · ceo/business#hindsight-not-judgment · code: corporate-dino/lib/ending.js · by: dev · 2026-11-30
 
 ## audio-chiptune
-Run: a synthesized 8-bit loop whose tempo follows run speed (~80 → 160 bpm). Reaper scene: run music cuts at the freeze; a low drone fades in with the eyes; a soft blip per typed letter of the question and the line (late-90s RPG); drone fades with the figure. Small mute toggle in the corner.
+Run: a synthesized 8-bit loop whose tempo follows run speed (~80 → 160 bpm). Reaper scene: run music cuts at the freeze; a low drone fades in with the eyes; a soft blip per typed letter of the question and the line (late-90s RPG); drone fades with the figure. Small mute toggle in the corner; it reads "tap for sound" until sound really plays. Scroll mode: sound starts with the first scroll, wheel or touch the browser accepts as a gesture.
 - why: music for the run; late-90s game sounds when the reaper speaks
 - not: silence at the end (replaced) · audio files (arch/architecture#static-no-build) · thud on missed moments (replaced 2026-11-30: distracting)
 - serves: pm/product#runner-life-band · pm/ui#reaper-scene-minimal-weight · code: corporate-dino/lib/audio.js · by: dev+agent · 2026-11-30

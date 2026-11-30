@@ -79,10 +79,16 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 /* the play strip: full width on phones, capped on desktop */
 .stage canvas.band { width: min(960px, 100%); margin: 0 auto; }
 
-/* the fork: a parallel world opens above the road at each skipped event */
-.stage .lane { position: relative; width: min(960px, 100%); margin: 0 auto; }
+/* the fork: a parallel world opens away from the road at each skipped event, above or below */
+.stage .lane { position: relative; width: min(960px, 100%); margin: 0 auto; --gap: 56px; }
 .stage .lane canvas.band { width: 100%; }
-.lane canvas.fork { position: absolute; left: 0; bottom: calc(100% + 10px); width: 100%; height: 96px; display: block;
-  image-rendering: pixelated; pointer-events: none; border-bottom: 1px dashed #c9c2b8;
-  clip-path: inset(100% 0 0 0); opacity: 0; transition: clip-path .7s ease-out, opacity .7s; }
+.lane canvas.fork { position: absolute; left: 0; width: 100%; height: 120px; display: block;
+  image-rendering: pixelated; pointer-events: none; opacity: 0; transition: clip-path .8s ease-out, opacity .8s; }
+.lane canvas.fork.up { bottom: calc(100% + var(--gap)); clip-path: inset(100% 0 0 0); }
+.lane canvas.fork.down { top: calc(100% + var(--gap)); clip-path: inset(0 0 100% 0); }
 .lane canvas.fork.open { clip-path: inset(0 0 0 0); opacity: 1; }
+.lane .thread { position: absolute; width: 0; height: var(--gap); border-left: 1px dashed #b3ab9f;
+  opacity: 0; transition: opacity .5s; pointer-events: none; }
+.lane .thread.up { bottom: 100%; }
+.lane .thread.down { top: 100%; }
+.lane .thread.open { opacity: 1; }
