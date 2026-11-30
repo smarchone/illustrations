@@ -33,3 +33,9 @@ The reaper's conversation lives in corporate-dino/conversation.js as a plain scr
 - why: the dev iterates the words without touching the engine
 - not: lines hard-coded in ending.js
 - serves: pm/ui#reaper-intro · code: corporate-dino/conversation.js, corporate-dino/lib/ending.js · by: dev · 2026-11-30
+
+## ga-pageviews
+Every Corporate Dino page (index, scroll, runner, worlds) loads the GA4 gtag snippet for G-ZZCV0RCPVZ, the same property as the signals and skills pages. Pageviews only; no custom events, and the reaper's free-text answer never goes to GA.
+- why: the dev wants to see visits across their pages in one place
+- not: tagging the root redirect page (counts each visit twice) · sending the player's answer or other text to analytics
+- serves: arch/architecture#static-no-build · code: corporate-dino/*.html · by: dev · 2026-11-30

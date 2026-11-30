@@ -61,8 +61,9 @@ The reaper may name the bag in the intro ("You can put that down now… The bag.
 - serves: pm/product#reaper-free-text · code: corporate-dino/conversation.js, corporate-dino/lib/ending.js · by: dev · 2026-11-30
 
 ## boss-congrats
-On each promotion a boss walks in, keeps pace beside the hero and says a ≤4-word sincere congratulation in a pixel bubble ("Proud of you, Manager."), in the same window as the Cost line and the stone drop.
-- why: success and its cost in the same second; sincere, never a caricature (ceo/business#hindsight-not-judgment)
+On each promotion a boss walks in, keeps pace beside the hero and says a ≤4-word sincere congratulation in a pixel bubble ("Proud of you, Manager."), then leaves; about a second later the skipped event's fork opens (boss gone by 0.32 of the stage, event at 0.45; career stages +2s so the fork keeps its time).
+- why: success, then its cost, one after the other so each gets the player's full attention; sincere, never a caricature (ceo/business#hindsight-not-judgment)
+- not: boss and cost in the same second (replaced 2026-11-30: two things at once split attention)
 - serves: pm/product#regret-bag-no-choice · pm/product#auto-run-no-obstacles · code: corporate-dino/lib/world.js · by: dev · 2026-11-30
 
 ## silent-bag
