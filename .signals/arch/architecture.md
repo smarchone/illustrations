@@ -1,6 +1,6 @@
 # Architect · architecture
 ## Brief
-- shape: each journey is static pages over shared lib/ (world = timeline + sprites, ending = reaper scene + judge) (arch/architecture#static-no-build); variants are world scripts plugged into one engine (arch/architecture#worlds-as-hooks)
+- shape: each journey is static pages over shared lib/ (world = timeline + sprites, ending = reaper scene + judge) (arch/architecture#static-no-build); variants are world scripts plugged into one engine (arch/architecture#worlds-as-hooks); the reaper's words live in an editable screenplay file (arch/architecture#editable-screenplay)
 - hard lines: no build, no assets, no API keys in pages; the judge is the only LLM seam (arch/architecture#swappable-judge); sound is synthesized (arch/architecture#audio-synth-only)
 ## Decisions
 ## static-no-build
@@ -27,3 +27,9 @@ A world is one script in worlds/ that registers optional hooks (sky, propColor, 
 - why: parallel variants iterate fast; the engine stays one
 - not: a forked engine per variant · per-world URLs
 - serves: pm/product#random-world · arch/architecture#static-no-build · code: corporate-dino/lib/world.js, corporate-dino/worlds/** · by: agent · 2026-11-30
+
+## editable-screenplay
+The reaper's conversation lives in corporate-dino/conversation.js as a plain screenplay anyone can edit without code: `reaper (face): line` · `you: line` · `pause: seconds` · `question: line` (exactly one) · `# note`. Unreadable lines are skipped with a console warning; a built-in two-line fallback runs if the file is missing.
+- why: the dev iterates the words without touching the engine
+- not: lines hard-coded in ending.js
+- serves: pm/ui#reaper-intro · code: corporate-dino/conversation.js, corporate-dino/lib/ending.js · by: dev · 2026-11-30
