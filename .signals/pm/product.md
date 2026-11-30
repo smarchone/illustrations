@@ -2,7 +2,7 @@
 ## Brief
 - core loop: a pixel human runs a life in a narrow band, baby → retired, speeding up with promotions (pm/product#runner-life-band); two modes, run or scroll (pm/product#two-modes-run-and-scroll)
 - the weight: skipped events fill a growing bag, no choice (pm/product#regret-bag-no-choice); the bag grows silently (pm/product#silent-bag); others run the same road (pm/product#other-runners-silhouettes); sparkle fades (pm/ui#sparkle-fades-with-regret); the boss congratulates as the stone drops (pm/product#boss-congrats); a parallel world shows another you who stayed (pm/product#fork-at-each-regret)
-- the moment: the reaper talks you in (pm/ui#reaper-intro), asks, the player types freely, the reaper reacts once (pm/product#reaper-free-text · pm/ui#reaper-scene-minimal-weight)
+- the moment: the reaper talks you in (pm/ui#reaper-intro), asks, the player types freely, the reaper reacts once (pm/product#reaper-free-text · pm/ui#reaper-scene-minimal-weight); then other lives open (pm/ui#other-lives)
 - each life: one random world (pm/product#random-world)
 - non-goals: game over, obstacles (pm/product#auto-run-no-obstacles) · choice logs (pm/product#reaper-free-text) · follow-up chat in v1 (pm/product#no-followup-chat-v1) · bag changing play (pm/product#bag-visual-only) · bag in the reaper scene (pm/product#reaper-ignores-bag)
 ## Decisions

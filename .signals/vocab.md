@@ -13,3 +13,5 @@
 | **Expression** | the reaper's face: open, soft, narrowed, closed, turned, tilted (eyes + hood only) | how the reaper reacts without a grade |
 | **World** | one variant of the run, a script of hooks on the shared engine; each life gets one at random | variants compared side by side, then played |
 | **Intro** | the scripted talk with the reaper before the question | a way in before the player writes |
+| **Fork** | the strip where another you lives the moments a skipped event cost; opens above or below the Band | the cost shown as a life, not a label |
+| **Other lives** | the page after the reaper: the same face in six other lives, then "live again" | the ending opens outward |

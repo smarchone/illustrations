@@ -1,5 +1,5 @@
 # PM · ui
-> surfaces, feel and user-facing wording; today: the reaper scene
+> surfaces, feel and user-facing wording; today: the reaper scene and other lives
 
 ## reaper-scene-minimal-weight
 The ending is a full animated sequence with the weight of the end, but minimal: freeze → grayscale → dissolve (person last) → black → eyes → hood → scripted intro (pm/ui#reaper-intro) → question typed → words float up → face → line → fade → the other lives open by themselves. Black, one gray figure, one light (the eyes); sound per pm/ui#audio-chiptune (drone + letter blips). Expressions use eyes + hood only, no skull face.
@@ -40,3 +40,15 @@ After the hood appears, a scripted intro plays before the text box, comic-style:
 - why: an engaging way in before the player has to write
 - not: one stacked list of lines, you in gray italics, quick pauses (replaced 2026-11-30: felt rushed; speakers blurred)
 - serves: pm/product#reaper-free-text · pm/ui#reaper-curious-friend · code: corporate-dino/lib/ending.js · by: dev+agent · 2026-11-30
+
+## other-lives
+After the reaper, the dark lifts into morning and the run music returns at its slowest. "Same you. Other lives." types in; six lanes of the same face in other lives appear one by one (climbed the long way up · saw Lisbon after all · stopped for the light · walked on the moon · fed everyone they loved · flew the kite with them); then "Life could be more." and "live again", which starts a new life. The heading and "live again" stay on screen at every size; on short screens only the lanes scroll, each new one scrolled into view.
+- why: the ending opens outward after the reaper; "live again" must never sit below the fold
+- not: "live again" below the lanes, the whole page scrolling (replaced 2026-11-30: hidden on phones)
+- serves: pm/ui#reaper-scene-minimal-weight · code: corporate-dino/lib/lives.js, corporate-dino/lib/style.css · by: agent · 2026-11-30
+
+## answer-box-on-phones
+The reaper's text box: 16px text. On touch screens: a "done" button and the keyboard's done key submit; placeholder "tap here to write"; no automatic focus (the player taps); while typing, the box stays above the keyboard and the reaper shrinks to fit; your small figure leaves the frame. After submitting, the keyboard closes. Desktop: Enter submits, Shift+Enter new line, said in the hint.
+- why: typing felt off on phones: zoom on tap, no way to finish, keyboard hid the box
+- not: Enter / Shift+Enter hint on phones (no Shift on a phone keyboard) · auto-focus on phones (keyboard springs over the reaper)
+- serves: pm/product#reaper-free-text · code: corporate-dino/lib/ending.js, corporate-dino/lib/style.css · by: agent · 2026-11-30
