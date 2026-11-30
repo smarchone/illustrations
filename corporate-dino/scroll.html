@@ -16,6 +16,7 @@
 <script src="lib/world.js"></script>
 <script src="lib/audio.js"></script>
 <script src="conversation.js"></script>
+<script src="lib/fork.js"></script>
 <script src="lib/ending.js"></script>
 <script src="lib/lives.js"></script>
 <script src="worlds/_registry.js"></script>
@@ -28,6 +29,7 @@
   scrollTo(0, 0);
   const band = document.getElementById("band"), hint = document.getElementById("hint");
   const ctx = band.getContext("2d");
+  const fork = CD.fork(band); // at each skipped event, another you who stayed
   let W, H, heroX, over = false;
   function resize() {
     const dpr = window.devicePixelRatio || 1;
@@ -59,6 +61,7 @@
       const s = CD.stageAt(d);
       const stride = 18;
       CD.drawWorld(ctx, W, H, d, { heroX, frame: Math.floor(d / stride) % 2, time: performance.now() / 1000, world: CD.current });
+      fork(d, performance.now() / 1000);
       hint.textContent = d < 40 ? "scroll to live · tap for sound" : "";
       CD.audio.setSpeed(s.speed);
       if (distNow() >= CD.TOTAL * 0.999) {

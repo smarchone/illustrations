@@ -67,6 +67,7 @@
     }
     return SKY[SKY.length - 1][1];
   }
+  CD.skyAt = skyAt;
 
   // ---------- sprites (9 wide, facing right) ----------
   const PAL = {
@@ -187,6 +188,8 @@
   };
 
 
+  CD.PROP = PROP;
+
   // ---------- people beside the road ----------
   // tiny people for the skipped-event scenes
   const mp = (c, x, g, px, color, h = 6, hair) => {
@@ -227,6 +230,8 @@
     },
   };
 
+
+  CD.SCENE = SCENE;
 
   // ---------- layout, deterministic so scrolling back shows the same life ----------
   const PAR = 0.5; // background parallax

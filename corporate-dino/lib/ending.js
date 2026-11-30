@@ -170,28 +170,40 @@ question: So what was it like? What did you see?`;
     root.innerHTML = `<canvas></canvas><div class="bubble you"><span></span></div><div class="text">
       <div class="bubble reaper"><span></span></div>
       <div class="q"></div>
-      <textarea rows="4" spellcheck="false" aria-label="your answer"></textarea>
-      <div class="hint">Enter when you're done · Shift+Enter for a new line</div>
-      <div class="float"></div><div class="line"></div></div>
-      <a class="again" href="#">live again</a>`; // outside .text: centered on screen, never pushed below the fold
+      <textarea rows="4" spellcheck="false" autocapitalize="sentences" enterkeyhint="done" aria-label="your answer"></textarea>
+      <div class="hint"></div>
+      <button class="send" type="button">done</button>
+      <div class="float"></div><div class="line"></div></div>`;
     document.body.appendChild(root);
+    const touch = matchMedia("(pointer: coarse)").matches;
+    if (touch) root.classList.add("touch");
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
     const $ = (s) => root.querySelector(s);
     const rb = $(".bubble.reaper"), yb = $(".bubble.you"), textBox = $(".text"), q = $(".q"), input = $("textarea"), hint = $(".hint");
-    const float = $(".float"), line = $(".line"), again = $(".again");
+    const float = $(".float"), line = $(".line"), send = $(".send");
+    hint.textContent = touch ? "" : "Enter when you're done · Shift+Enter for a new line";
+    if (touch) { input.placeholder = "tap here to write"; input.rows = 3; hint.style.display = "none"; }
 
     const st = { gray: 0, bg: 0, dissolve: 0, band: true, eyes: 0, hood: 0, dip: 0, eyeDim: 1, expr: "open", me: 1 };
-    let W, H, S, ox, oy;
+    let W, H, S, ox, oy, compact = false;
+    // fit the visible area: on phones the keyboard takes half the screen, so follow the visual
+    // viewport and, while typing, shrink the reaper until the question and the box fit above it
+    const vv = window.visualViewport;
     function resize() {
       const dpr = window.devicePixelRatio || 1;
-      W = innerWidth; H = innerHeight;
+      W = innerWidth; H = Math.round(vv ? vv.height : innerHeight);
+      root.style.top = (vv ? vv.offsetTop : 0) + "px";
+      root.style.height = H + "px";
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
-      S = Math.max(3, Math.floor(Math.min((W * 0.8) / RW, (H * 0.5) / RH)));
+      const typing = input.classList.contains("show") && !input.disabled;
+      compact = typing && touch; // on phones the box and the keyboard take the bottom: you step out of frame
+      oy = Math.round(H * (compact ? 0.03 : 0.06));
+      const gap = compact ? 12 : 22, room = typing ? (H - oy - gap - textBox.offsetHeight - 8) / RH : Infinity;
+      S = Math.max(typing ? 2 : 3, Math.floor(Math.min((W * 0.8) / RW, (H * 0.5) / RH, room)));
       ox = Math.round(W / 2 - (RW * S) / 2);
-      oy = Math.round(H * 0.06);
-      textBox.style.top = oy + RH * S + 22 + "px";
+      textBox.style.top = oy + RH * S + gap + "px";
       me.ps = Math.max(3, Math.round(S * 0.75));
       me.x = Math.round(Math.max(24, W * 0.1)); me.base = H - 34;
       yb.style.left = me.x - 6 + "px";
@@ -200,6 +212,7 @@ question: So what was it like? What did you see?`;
     const me = { rows: CD.SPR ? CD.SPR.old[0] : [] };
     resize();
     addEventListener("resize", resize);
+    if (vv) { vv.addEventListener("resize", resize); vv.addEventListener("scroll", resize); }
 
     (function render(now) {
       ctx.clearRect(0, 0, W, H);
@@ -222,7 +235,7 @@ question: So what was it like? What did you see?`;
         ctx.globalAlpha = st.hood;
         const tilt = EXPR[st.expr].tilt || 0;
         for (const [x, y, c] of ROBE) { ctx.fillStyle = c; ctx.fillRect(ox + (x + (y < 22 && !SCYTHE.has(c) ? tilt : 0)) * S, y0 + y * S, S, S); }
-        ctx.globalAlpha = st.hood * 0.9 * st.me; // you, at the bottom left, facing him
+        ctx.globalAlpha = st.hood * 0.9 * st.me * (compact ? 0 : 1); // you, at the bottom left, facing him (out of frame while typing on a phone)
         me.rows.forEach((row, r) => [...row].forEach((ch, c) => {
           if (ch === ".") return;
           ctx.fillStyle = CD.PAL[ch];
@@ -250,8 +263,10 @@ question: So what was it like? What did you see?`;
       const text = input.value.trim();
       if (!text) return;
       input.disabled = true;
+      input.blur(); // drop the keyboard: his answer gets the whole screen
       float.textContent = text;
-      input.classList.remove("show"); hint.classList.remove("show"); q.classList.add("fade");
+      input.classList.remove("show"); hint.classList.remove("show"); send.classList.remove("show"); q.classList.add("fade");
+      resize();
       float.classList.add("show");
       setTimeout(() => float.classList.add("rise"), 1400); // let the words sit, then drift up into the dark
       tween(1600, (v) => (st.dip = v));
@@ -269,7 +284,7 @@ question: So what was it like? What did you see?`;
       if (CD.audio) CD.audio.drone(false);
       await tween(3500, (v) => { st.hood = v; st.eyes = v; }, 1, 0);
       await wait(1500);
-      again.classList.add("show");
+      (opts.onRestart || CD.lives || (() => location.reload()))(); // straight on to the other lives (lives.js)
     }
     if (CD.devPage) CD.devPage({
       skip() { FAST = true; return "skipping the intro"; },
@@ -278,7 +293,9 @@ question: So what was it like? What did you see?`;
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); }
     });
-    again.addEventListener("click", (e) => { e.preventDefault(); (opts.onRestart || CD.lives || (() => location.reload()))(); }); // other lives first (lives.js), then a new one
+    send.addEventListener("click", submit);
+    input.addEventListener("focus", () => setTimeout(resize, 250)); // after the keyboard has slid up
+    input.addEventListener("blur", () => setTimeout(resize, 250));
 
     (async function run() {
       await tween(2200, (v) => (st.gray = v));
@@ -313,8 +330,9 @@ question: So what was it like? What did you see?`;
       q.classList.add("show");
       await type(q, QUESTION, 45);
       await wait(500);
-      input.classList.add("show"); hint.classList.add("show");
-      input.focus();
+      input.classList.add("show"); hint.classList.add("show"); send.classList.add("show");
+      resize();
+      if (!touch) input.focus(); // on phones, let them tap: a keyboard springing up covers him
     })();
   };
 })();

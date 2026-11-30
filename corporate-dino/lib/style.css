@@ -11,16 +11,19 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 #end .q { font-size: 15px; line-height: 1.8; white-space: pre-wrap; min-height: 3.6em; }
 #end textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 18px; resize: none;
   background: transparent; color: #e8e2d4; border: 0; border-bottom: 1px solid #4a4741; outline: none;
-  font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; padding: 6px 2px; caret-color: #efe6cf; text-align: center; }
+  font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace; padding: 6px 2px; caret-color: #efe6cf; text-align: center; }
 #end .hint { color: #6f6a62; opacity: 1; margin-top: 10px; }
 #end .float { position: absolute; left: 0; right: 0; top: 4.4em; font-size: 14px; line-height: 1.7;
   white-space: pre-wrap; color: #e8e2d4; transition: transform 6s ease-out, opacity 6s ease-in; }
 #end .line { position: absolute; left: 0; right: 0; top: 0; font-size: 16px; line-height: 1.8; color: #efe6cf; margin-top: 8px; transition: opacity 3s; }
-#end .again { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 24px;
-  color: #8a847c; font-size: 13px; text-decoration: none; }
-#end .again:not(.show) { visibility: hidden; }
-#end .again:hover { color: #d8d2c4; }
-#end .q, #end textarea, #end .hint, #end .float, #end .line, #end .again { opacity: 0; transition: opacity 1.2s; }
+#end .send { display: none; margin: 14px auto 0; padding: 10px 26px; background: none; color: #d8d2c4;
+  border: 1px solid #4a4741; font: 13px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .06em; }
+#end.touch .send { display: block; }
+#end.touch textarea { margin-top: 10px; }
+#end.touch .send { margin-top: 10px; padding: 8px 24px; }
+#end .send:not(.show) { visibility: hidden; }
+#end textarea::placeholder { color: #4f4b45; }
+#end .q, #end textarea, #end .hint, #end .send, #end .float, #end .line { opacity: 0; transition: opacity 1.2s; }
 #end .float { transition: transform 6s ease-out, opacity 6s ease-in; }
 #end .show { opacity: 1; }
 #end .float.show { opacity: 1; }
@@ -47,19 +50,23 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 #end .bubble span { white-space: pre-wrap; }
 
 /* other lives: after the reaper, the same person, other roads */
-#lives { position: fixed; inset: 0; z-index: 30; background: #000; opacity: 0;
+#lives { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 30; background: #000; opacity: 0; overflow: hidden;
   transition: opacity 1.2s, background-color 2.8s; color: #535353; display: flex; flex-direction: column; }
 #lives.in { opacity: 1; }
 #lives.dawn { background: #f4f1ea; }
 #lives .head, #lives .more { text-align: center; font-size: 14px; letter-spacing: .04em; min-height: 1.4em; }
-#lives .head { padding: 22px 0 14px; }
-#lives .lanes { display: flex; flex-direction: column; gap: 8px; margin: auto; width: min(760px, 100%); }
+#lives .head { padding: max(22px, env(safe-area-inset-top)) 0 14px; flex: none; }
+#lives .lanes { display: flex; flex-direction: column; gap: 8px; margin: 0 auto; width: min(760px, 100%);
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+#lives .lanes > :first-child { margin-top: auto; }
+#lives .lanes > :last-child { margin-bottom: auto; }
+#lives .life { flex: none; }
 #lives .life { position: relative; opacity: 0; transform: translateY(8px); transition: opacity 1.4s, transform 1.4s; }
 #lives .life.show { opacity: 1; transform: none; }
 #lives .life canvas { display: block; width: 100%; image-rendering: pixelated; }
 #lives .life span { position: absolute; left: 16px; top: 6px; font-size: 11px; color: #535353;
   background: rgba(244, 241, 234, .78); padding: 1px 6px; }
-#lives .foot { text-align: center; padding: 18px 0 26px; }
+#lives .foot { text-align: center; padding: 14px 0 26px; flex: none; }
 #lives .more { font-size: 15px; color: #3b3732; }
 #lives .again { display: inline-block; margin-top: 6px; color: #8a847c; font-size: 13px; text-decoration: none;
   opacity: 0; transition: opacity 1.2s; padding: 12px 22px;
@@ -71,3 +78,11 @@ canvas.band { display: block; width: 100%; height: 160px; image-rendering: pixel
 
 /* the play strip: full width on phones, capped on desktop */
 .stage canvas.band { width: min(960px, 100%); margin: 0 auto; }
+
+/* the fork: a parallel world opens above the road at each skipped event */
+.stage .lane { position: relative; width: min(960px, 100%); margin: 0 auto; }
+.stage .lane canvas.band { width: 100%; }
+.lane canvas.fork { position: absolute; left: 0; bottom: calc(100% + 10px); width: 100%; height: 96px; display: block;
+  image-rendering: pixelated; pointer-events: none; border-bottom: 1px dashed #c9c2b8;
+  clip-path: inset(100% 0 0 0); opacity: 0; transition: clip-path .7s ease-out, opacity .7s; }
+.lane canvas.fork.open { clip-path: inset(0 0 0 0); opacity: 1; }

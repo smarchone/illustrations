@@ -1,4 +1,4 @@
-// Corporate Dino · other lives: after the reaper, "live again" opens this.
+// Corporate Dino · other lives: opens by itself once the reaper has gone.
 // The same person, six lanes, six lives they could have walked instead of the one narrow line.
 // Each lane is { caption, draw(ctx, W, H, t, heroX) }; add one to LANES and it shows up.
 (function () {
@@ -249,7 +249,10 @@
     });
     function resize() {
       const dpr = window.devicePixelRatio || 1;
-      const h = Math.max(84, Math.min(124, Math.floor((innerHeight - 190) / LANES.length - 8)));
+      // fit every lane between the heading and "live again", which always stay on screen;
+      // on very short screens the lanes scroll between them
+      const room = root.clientHeight - head.offsetHeight - root.querySelector(".foot").offsetHeight - 8;
+      const h = Math.max(72, Math.min(124, Math.floor(room / LANES.length - 8)));
       for (const b of lanes) {
         b.cv.style.height = h + "px";
         b.W = b.cv.clientWidth; b.H = h;
@@ -258,13 +261,12 @@
         b.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         b.ctx.imageSmoothingEnabled = false;
       }
-      root.style.overflowY = root.scrollHeight > innerHeight + 1 ? "auto" : "hidden"; // scroll only on short screens
     }
     resize();
     addEventListener("resize", resize);
     const t0 = performance.now();
     (function frame(now) {
-      const t = (now - t0) / 1000;
+      const t = Math.max(0, (now - t0) / 1000); // a frame's timestamp can come before t0
       for (const b of lanes) {
         b.ctx.clearRect(0, 0, b.W, b.H);
         b.L.draw.call(b.L, b.ctx, b.W, b.H, t, Math.round(Math.min(110, b.W * 0.22)));
@@ -286,7 +288,7 @@
       await wait(1800);
       await type(head, "Same you. Other lives.", 55);
       await wait(900);
-      for (const b of lanes) { b.el.classList.add("show"); await wait(1100); }
+      for (const b of lanes) { b.el.classList.add("show"); b.el.scrollIntoView({ behavior: "smooth", block: "nearest" }); await wait(1100); }
       await wait(2200);
       await type(more, "Life could be more.", 75);
       await wait(1600);

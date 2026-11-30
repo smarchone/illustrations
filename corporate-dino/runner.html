@@ -14,6 +14,7 @@
 <script src="lib/world.js"></script>
 <script src="lib/audio.js"></script>
 <script src="conversation.js"></script>
+<script src="lib/fork.js"></script>
 <script src="lib/ending.js"></script>
 <script src="lib/lives.js"></script>
 <script src="worlds/_registry.js"></script>
@@ -24,6 +25,7 @@
   CD.current = CD.worlds[Math.floor(Math.random() * CD.worlds.length)]; // a random world for this life (CD.dev.world() switches it)
   const band = document.getElementById("band"), hint = document.getElementById("hint");
   const ctx = band.getContext("2d");
+  const fork = CD.fork(band); // at each skipped event, another you who stayed
   let W, H, heroX;
   function resize() {
     const dpr = window.devicePixelRatio || 1;
@@ -71,6 +73,7 @@
       if (d >= CD.TOTAL) {
         over = true;
         CD.audio.music(false);
+        fork(CD.TOTAL, ts / 1000);
         CD.ending(band, { hero: { x: heroX + 13, y: H - 48 } });
       }
     }
@@ -78,6 +81,7 @@
       const rate = s.sprite === "carried" || s.sprite === "old" ? 5 : 8;
       const fr = started ? Math.floor(t * rate) % 2 : 0;
       CD.drawWorld(ctx, W, H, d, { heroX, frame: fr, started, time: ts / 1000, world: CD.current });
+      fork(d, ts / 1000);
     }
     requestAnimationFrame(frame);
   }
