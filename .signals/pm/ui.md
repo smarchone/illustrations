@@ -18,7 +18,7 @@ The hero starts with ~6 twinkling sparkle pixels; they fade as the bag fills, do
 - serves: pm/product#regret-bag-no-choice · code: corporate-dino/lib/world.js · by: dev · 2026-11-30
 
 ## reaper-curious-friend
-The reaper speaks like a curious friend. Opening line "Hey. Sit with me a minute…" starts the intro (pm/ui#reaper-intro); the question is "So what was it like? What did you see?". The line is warm, echoes a word from the answer (known word lists only), may end on a rhetorical question; still speaks once. Uses the tilted expression when curious.
+The reaper speaks like a curious friend. Opening line "Hey. Sit with me a minute…" starts the intro (pm/ui#reaper-intro); the question is "So tell me... what was it like to live?". The line is warm, echoes a word from the answer (known word lists only), may end on a rhetorical question; still speaks once. Uses the tilted expression when curious.
 - why: visuals carry the weight, words carry warmth; people open up to a friend
 - not: a judge's voice (reads as a verdict) · opening + question as one block (replaced 2026-11-30: split around the intro)
 - serves: pm/ui#mirror-not-grade · pm/product#no-followup-chat-v1 · ceo/business#hindsight-not-judgment · code: corporate-dino/lib/ending.js · by: dev · 2026-11-30
@@ -36,15 +36,15 @@ Scenery follows the stage of life: suburbs (houses with yards, trees in ones and
 - serves: pm/product#runner-life-band · code: corporate-dino/lib/world.js · by: dev+agent · 2026-11-30
 
 ## reaper-intro
-After the hood appears, a scripted intro plays before the text box, comic-style: the reaper's lines in a bubble under him, "your" few lines in a bubble over a small figure of you at the bottom left (the speaker not talking dims); unhurried: ~58ms a letter, a breath before you answer, 1.5–3.6s to read each line; the reaper is Death who has never had a life, curious about the small human things (spirit of Meet Joe Black, original lines). It opens on "Hey. Sit with me a minute…" and ends on the question "So what was it like? What did you see?". Eyes change per line; a tap or key speeds it up. Never mentions the bag or choices.
+After the hood appears, a scripted intro plays before the text box, comic-style: the reaper's lines in a bubble under him, "your" few lines in a bubble over a small figure of you at the bottom left (the speaker not talking dims); unhurried: ~58ms a letter, a breath before you answer, 1.5–3.6s to read each line; the reaper is Death who has never had a life, curious about the small human things (spirit of Meet Joe Black, original lines). It opens on "Hey. Sit with me a minute…" and ends on the question "So tell me... what was it like to live?". Eyes change per line; taps and keys never rush it (only the console skip does). May name the bag (pm/product#reaper-names-the-bag); never mentions choices.
 - why: an engaging way in before the player has to write
-- not: one stacked list of lines, you in gray italics, quick pauses (replaced 2026-11-30: felt rushed; speakers blurred)
+- not: one stacked list of lines, you in gray italics, quick pauses (replaced 2026-11-30: felt rushed; speakers blurred) · a tap or key speeds it up (replaced 2026-11-30: rushed the conversation) · question "So what was it like? What did you see?" (replaced 2026-11-30: dev's script) · never mentions the bag (replaced 2026-11-30: pm/product#reaper-names-the-bag)
 - serves: pm/product#reaper-free-text · pm/ui#reaper-curious-friend · code: corporate-dino/lib/ending.js · by: dev+agent · 2026-11-30
 
 ## other-lives
-After the reaper, the dark lifts into morning and the run music returns at its slowest. "Same you. Other lives." types in; six lanes of the same face in other lives appear one by one (climbed the long way up · saw Lisbon after all · stopped for the light · walked on the moon · fed everyone they loved · flew the kite with them); then "Life could be more." and "live again", which starts a new life. The heading and "live again" stay on screen at every size; on short screens only the lanes scroll, each new one scrolled into view.
+After the reaper, the dark lifts into morning and the run music returns at its slowest. "Same you. Other lives." types in; six lanes of the same face in other lives appear one by one (climbed the long way up · saw Lisbon after all · stopped for the light · walked on the moon · fed everyone they loved · flew the kite with them); then "Life could be more." and "live again", which goes back to the start screen (run it · scroll it). The heading and "live again" stay on screen at every size; on short screens only the lanes scroll, each new one scrolled into view.
 - why: the ending opens outward after the reaper; "live again" must never sit below the fold
-- not: "live again" below the lanes, the whole page scrolling (replaced 2026-11-30: hidden on phones)
+- not: "live again" below the lanes, the whole page scrolling (replaced 2026-11-30: hidden on phones) · "live again" reloading straight into the same mode (replaced 2026-11-30: back to the start screen)
 - serves: pm/ui#reaper-scene-minimal-weight · code: corporate-dino/lib/lives.js, corporate-dino/lib/style.css · by: agent · 2026-11-30
 
 ## answer-box-on-phones

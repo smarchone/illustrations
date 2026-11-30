@@ -1,4 +1,4 @@
-// Corporate Dino · other lives: opens by itself once the reaper has gone.
+// Corporate Dino · other lives: opens by itself once the reaper has gone; "live again" goes back to the start screen.
 // The same person, six lanes, six lives they could have walked instead of the one narrow line.
 // Each lane is { caption, draw(ctx, W, H, t, heroX) }; add one to LANES and it shows up.
 (function () {
@@ -237,7 +237,7 @@
     if (document.getElementById("lives")) return;
     const root = document.createElement("div");
     root.id = "lives";
-    root.innerHTML = `<div class="head"></div><div class="lanes"></div><div class="foot"><div class="more"></div><a class="again" href="#">live again</a></div>`;
+    root.innerHTML = `<div class="head"></div><div class="lanes"></div><div class="foot"><div class="more"></div><a class="again" href="index.html">live again</a></div>`;
     document.body.appendChild(root);
     const head = root.querySelector(".head"), wrap = root.querySelector(".lanes"), more = root.querySelector(".more"), again = root.querySelector(".again");
     const lanes = LANES.map((L) => {
@@ -278,7 +278,6 @@
     async function type(el, text, ms) {
       for (const ch of text) { el.textContent += ch; if (/\S/.test(ch) && CD.audio) CD.audio.blip(); await wait(ms); }
     }
-    again.addEventListener("click", (e) => { e.preventDefault(); location.reload(); });
     (async function run() {
       requestAnimationFrame(() => root.classList.add("in")); // over the dark
       await wait(1400);

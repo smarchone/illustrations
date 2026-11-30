@@ -4,7 +4,7 @@
 - the weight: skipped events fill a growing bag, no choice (pm/product#regret-bag-no-choice); the bag grows silently (pm/product#silent-bag); others run the same road (pm/product#other-runners-silhouettes); sparkle fades (pm/ui#sparkle-fades-with-regret); the boss congratulates as the stone drops (pm/product#boss-congrats); a parallel world shows another you who stayed (pm/product#fork-at-each-regret)
 - the moment: the reaper talks you in (pm/ui#reaper-intro), asks, the player types freely, the reaper reacts once (pm/product#reaper-free-text · pm/ui#reaper-scene-minimal-weight); then other lives open (pm/ui#other-lives)
 - each life: one random world (pm/product#random-world)
-- non-goals: game over, obstacles (pm/product#auto-run-no-obstacles) · choice logs (pm/product#reaper-free-text) · follow-up chat in v1 (pm/product#no-followup-chat-v1) · bag changing play (pm/product#bag-visual-only) · bag in the reaper scene (pm/product#reaper-ignores-bag)
+- non-goals: game over, obstacles (pm/product#auto-run-no-obstacles) · choice logs (pm/product#reaper-free-text) · follow-up chat in v1 (pm/product#no-followup-chat-v1) · bag changing play (pm/product#bag-visual-only) · bag shown or read in the reaper scene (pm/product#reaper-names-the-bag)
 ## Decisions
 ## runner-life-band
 2D side-scroller in the runner genre (inspired by the browser dino runner, own look). Simple pixel art; a pixelated human; life runs in a narrow band: baby with parents → school → university → Intern … SVP → retired → reaper at 71. The baby is carried in a parent's arms (~5s). Sprite ages as the progress bar; speed rises with promotions (90 → 420 px/s).
@@ -13,7 +13,7 @@
 - serves: ceo/business#hindsight-not-judgment · code: corporate-dino/** · by: dev · 2026-11-30
 
 ## reaper-free-text
-At the end the reaper fills the screen and speaks as a curious friend through a scripted intro (pm/ui#reaper-intro) that ends on "So what was it like? What did you see?". The player types anything. No log of choices or play is shown or fed to the judge; it sees only the words. Reacts with an expression and one line.
+At the end the reaper fills the screen and speaks as a curious friend through a scripted intro (pm/ui#reaper-intro) that ends on "So tell me... what was it like to live?". The player types anything. No log of choices or play is shown or fed to the judge; it sees only the words. Reacts with an expression and one line.
 - why: a personal journey; the words are the reflection
 - not: choice log fed to the judge (rejected: "no log") · question "Tell me all about your life… what have you seen and done?" (replaced 2026-11-30: reaper is a curious friend)
 - serves: ceo/business#hindsight-not-judgment · code: corporate-dino/lib/ending.js · by: dev · 2026-11-30
@@ -54,12 +54,11 @@ The bag never changes speed or controls; its weight is felt through the lean and
 - not: heavy bag slows you (becomes a game mechanic)
 - serves: pm/product#regret-bag-no-choice · pm/product#auto-run-no-obstacles · code: corporate-dino/lib/world.js · by: agent · 2026-11-30
 
-## reaper-ignores-bag
-The reaper scene does not show, mention or read the bag.
-- why: keep the ending simple for now
-- not: bag laid at the reaper's feet (variant 4)
-- revisit: the bag feels wasted at the end
-- serves: pm/product#reaper-free-text · code: corporate-dino/lib/ending.js · by: dev · 2026-11-30
+## reaper-names-the-bag
+The reaper may name the bag in the intro ("You can put that down now… The bag."), never shows it or reads it; the judge never sees it.
+- why: the bag lands at the end without becoming a score
+- not: the reaper never mentions the bag (replaced 2026-11-30: the bag felt wasted at the end) · bag laid at the reaper's feet (variant 4)
+- serves: pm/product#reaper-free-text · code: corporate-dino/conversation.js, corporate-dino/lib/ending.js · by: dev · 2026-11-30
 
 ## boss-congrats
 On each promotion a boss walks in, keeps pace beside the hero and says a ≤4-word sincere congratulation in a pixel bubble ("Proud of you, Manager."), in the same window as the Cost line and the stone drop.
