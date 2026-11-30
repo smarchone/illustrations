@@ -24,9 +24,9 @@ The reaper speaks like a curious friend. Opening line "Hey. Sit with me a minute
 - serves: pm/ui#mirror-not-grade · pm/product#no-followup-chat-v1 · ceo/business#hindsight-not-judgment · code: corporate-dino/lib/ending.js · by: dev · 2026-11-30
 
 ## audio-chiptune
-Run: a synthesized 8-bit loop whose tempo follows run speed (~80 → 160 bpm). Reaper scene: run music cuts at the freeze; a low drone fades in with the eyes; a soft blip per typed letter of the question and the line (late-90s RPG); drone fades with the figure. On iPhones it plays through the ringer/silent switch, like a game. Small mute toggle in the corner; it reads "tap for sound" until sound really plays. Scroll mode: sound starts with the first scroll, wheel or touch the browser accepts as a gesture.
+Run: a synthesized 8-bit loop whose tempo follows run speed (~80 → 160 bpm). Reaper scene: run music cuts at the freeze; a low drone fades in with the eyes; a soft blip per typed letter of the question and the line (late-90s RPG); drone fades with the figure. On iPhones it plays through the ringer/silent switch, like a game. Small mute toggle in the corner; it reads "tap for sound" until sound really plays. Scroll mode: on phones sound starts with the first touch; on desktop the life waits for one click or key ("click or press any key to begin, then scroll"), since a wheel or trackpad never counts as a gesture.
 - why: music for the run; late-90s game sounds when the reaper speaks
-- not: silence at the end (replaced) · audio files (arch/architecture#static-no-build) · thud on missed moments (replaced 2026-11-30: distracting)
+- not: silence at the end (replaced) · audio files (arch/architecture#static-no-build) · thud on missed moments (replaced 2026-11-30: distracting) · desktop scroll starting silent until a click (replaced 2026-11-30: no sound after scrolling)
 - serves: pm/product#runner-life-band · pm/ui#reaper-scene-minimal-weight · code: corporate-dino/lib/audio.js · by: dev+agent · 2026-11-30
 
 ## suburb-town-city
@@ -42,9 +42,9 @@ After the hood appears, a scripted intro plays before the text box, comic-style:
 - serves: pm/product#reaper-free-text · pm/ui#reaper-curious-friend · code: corporate-dino/lib/ending.js · by: dev+agent · 2026-11-30
 
 ## other-lives
-After the reaper, the dark lifts into morning and the run music returns at its slowest. "Same you. Other lives." types in; six lanes of the same face in other lives appear one by one (climbed the long way up · saw Lisbon after all · stopped for the light · walked on the moon · fed everyone they loved · flew the kite with them); then "Life could be more." and "live again", which goes back to the start screen (run it · scroll it). The heading and "live again" stay on screen at every size; on short screens only the lanes scroll, each new one scrolled into view.
+After the reaper, the dark lifts into morning and the run music returns at its slowest. "Same you. Other lives." types in; six lanes of the same face in other lives appear one by one (climbed the long way up · saw Lisbon after all · stopped for the light · walked on the moon · cooked for the whole table · flew kites with the kids); then "Life could be more." and "live again", which goes back to the start screen (run it · scroll it). The heading and "live again" stay on screen at every size; on short screens only the lanes scroll, each new one scrolled into view.
 - why: the ending opens outward after the reaper; "live again" must never sit below the fold
-- not: "live again" below the lanes, the whole page scrolling (replaced 2026-11-30: hidden on phones) · "live again" reloading straight into the same mode (replaced 2026-11-30: back to the start screen)
+- not: "live again" below the lanes, the whole page scrolling (replaced 2026-11-30: hidden on phones) · "live again" reloading straight into the same mode (replaced 2026-11-30: back to the start screen) · captions "fed everyone they loved", "flew the kite with them" (replaced 2026-11-30: no they/them)
 - serves: pm/ui#reaper-scene-minimal-weight · code: corporate-dino/lib/lives.js, corporate-dino/lib/style.css · by: agent · 2026-11-30
 
 ## answer-box-on-phones

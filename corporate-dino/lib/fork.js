@@ -268,7 +268,7 @@
     ctx.font = "11px ui-monospace, Menlo, Consolas, monospace";
     ctx.textBaseline = "top"; ctx.textAlign = "left";
     ctx.globalAlpha = p > 0.5 && p < 0.62 ? Math.abs(p - 0.56) / 0.06 : 1; // out, then in, while you walk on
-    ctx.fillStyle = "#8a847c"; ctx.fillText("another you", 12, 9);
+    ctx.fillStyle = "#8a847c"; ctx.fillText("in another life", 12, 9);
     ctx.fillStyle = "#535353"; ctx.fillText(M[now].cap, 12, 23);
     ctx.globalAlpha = 1;
   }

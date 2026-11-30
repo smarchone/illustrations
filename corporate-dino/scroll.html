@@ -45,8 +45,8 @@
   // scroll moves along the same timeline as the runner, so later years take less scroll
   const scrollToDist = (d) => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * (d / CD.TOTAL));
   CD.devPage({
-    age(a) { scrollToDist(CD.distAtAge(a)); return `age ${a}`; },
-    end() { scrollToDist(CD.TOTAL); return "to the reaper"; },
+    age(a) { begin(); scrollToDist(CD.distAtAge(a)); return `age ${a}`; },
+    end() { begin(); scrollToDist(CD.TOTAL); return "to the reaper"; },
     speed: () => "scroll mode: you are the speed",
     pause: () => "scroll mode: stop scrolling", play: () => "scroll mode: scroll",
     state: () => `${CD.stageAt(distNow()).title} · age ${Math.floor(CD.ageAt(distNow()))} · world ${CD.current.name}`,
@@ -62,7 +62,7 @@
       const stride = 18;
       CD.drawWorld(ctx, W, H, d, { heroX, frame: Math.floor(d / stride) % 2, time: performance.now() / 1000, world: CD.current });
       fork(d, performance.now() / 1000, heroX);
-      hint.textContent = d < 40 ? "scroll to live" : "";
+      hint.textContent = !begun ? START : d < 40 ? "scroll to live" : "";
       CD.audio.setSpeed(s.speed);
       if (distNow() >= CD.TOTAL * 0.999) {
         over = true;
@@ -80,6 +80,24 @@
   const EV = ["wheel", "touchstart", "touchend", "pointerdown", "keydown", "scroll"];
   const go = () => { CD.audio.start(); if (CD.audio.running()) EV.forEach((t) => removeEventListener(t, go, true)); };
   EV.forEach((t) => addEventListener(t, go, { capture: true, passive: true }));
+
+  // desktop: a wheel or trackpad never counts as a gesture, so the life waits for one click or key
+  // (phones: the first touch already counts; nothing to wait for)
+  let begun = matchMedia("(pointer: coarse)").matches;
+  const START = "click or press any key to begin, then scroll";
+  function begin() {
+    if (begun) return;
+    begun = true;
+    CD.audio.start();
+    document.documentElement.style.overflow = "";
+    hint.textContent = "scroll to live";
+  }
+  if (!begun) {
+    document.documentElement.style.overflow = "hidden";
+    hint.textContent = START;
+    addEventListener("pointerdown", begin, { capture: true, once: true }); // capture: the sound button counts too
+    addEventListener("keydown", (e) => { if (!begun) { e.preventDefault(); begin(); } });
+  }
 })();
 </script>
 </body>

@@ -181,7 +181,7 @@
       draw(ctx, SPR.astronaut[hop > 5 ? 1 : 0], hx, gy - Math.round(hop), PAL);
     } },
 
-    { caption: "fed everyone they loved", draw(ctx, W, H, t, hx) {
+    { caption: "cooked for the whole table", draw(ctx, W, H, t, hx) {
       const gy = H - 6, cam = t * 34;
       box(ctx, 0, 0, W, H, "#f3e6d4");
       const AWN = [["#b8433b", "#f4ead9"], ["#5e8a5a", "#f4ead9"], ["#3f6aa8", "#f4ead9"], ["#d9823b", "#f4ead9"]];
@@ -207,7 +207,7 @@
       }
     } },
 
-    { caption: "flew the kite with them", draw(ctx, W, H, t, hx) {
+    { caption: "flew kites with the kids", draw(ctx, W, H, t, hx) {
       const gy = H - 6, cam = t * 42;
       box(ctx, 0, 0, W, H, "#e3ecf0");
       each(W, cam * 0.15, 180, (x, k, r) => { box(ctx, x, 14 + r * 14, 30, 6, "#f7f9f9"); box(ctx, x + 6, 10 + r * 14, 16, 4, "#f7f9f9"); }, 31);
