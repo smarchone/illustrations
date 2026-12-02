@@ -21,13 +21,13 @@
     { age: 0,  title: "Baby",           sprite: "carried", speed: 90,  dur: 5,  props: ["tree", "house"] },
     { age: 5,  title: "School",         sprite: "kid",  speed: 75,  dur: 12, props: ["tree", "house"] },
     { age: 17, title: "University",     sprite: "grad", speed: 100, dur: 8,  props: ["tree", "apartment"] },
-    { age: 22, title: "Intern",         sprite: "suit", speed: 140, dur: 8,  cost: "a summer with friends", scene: "friends", boss: "Welcome aboard, intern!", props: ["apartment", "tower"] },
-    { age: 23, title: "Analyst",        sprite: "suit", speed: 170, dur: 8,  cost: "a friend's wedding", scene: "wedding", boss: "Great work. Congrats!", props: ["apartment", "tower"] },
-    { age: 28, title: "Senior Analyst", sprite: "suit", speed: 210, dur: 8,  cost: "a year in Lisbon", scene: "lisbon", boss: "Senior! Well deserved.", props: ["tower", "apartment", "car"] },
-    { age: 32, title: "Manager",        sprite: "suit", speed: 250, dur: 9,  cost: "the school recital", scene: "recital", boss: "Proud of you, Manager.", props: ["tower", "house", "car"] },
-    { age: 39, title: "Director",       sprite: "suit", speed: 300, dur: 9,  cost: "family dinners", scene: "dinner", boss: "Director! You earned it.", props: ["tower", "house", "car"] },
-    { age: 46, title: "VP",             sprite: "gray", speed: 360, dur: 9,  cost: "Dad's 80th", scene: "cake", boss: "Big year. Congrats, VP.", props: ["tower", "bighouse", "bigcar", "plane"] },
-    { age: 54, title: "SVP",            sprite: "gray", speed: 420, dur: 8,  cost: "watching them grow up", scene: "kite", boss: "SVP. What a run.", props: ["tower", "bighouse", "bigcar", "plane"] },
+    { age: 22, title: "Intern",         sprite: "suit", speed: 140, dur: 10, cost: "a summer with friends", scene: "friends", boss: "Welcome aboard, intern!", props: ["apartment", "tower"] },
+    { age: 23, title: "Analyst",        sprite: "suit", speed: 170, dur: 10, cost: "a friend's wedding", scene: "wedding", boss: "Great work. Congrats!", props: ["apartment", "tower"] },
+    { age: 28, title: "Senior Analyst", sprite: "suit", speed: 210, dur: 10, cost: "a year in Lisbon", scene: "lisbon", boss: "Senior! Well deserved.", props: ["tower", "apartment", "car"] },
+    { age: 32, title: "Manager",        sprite: "suit", speed: 250, dur: 11, cost: "the school recital", scene: "recital", boss: "Proud of you, Manager.", props: ["tower", "house", "car"] },
+    { age: 39, title: "Director",       sprite: "suit", speed: 300, dur: 11, cost: "family dinners", scene: "dinner", boss: "Director! You earned it.", props: ["tower", "house", "car"] },
+    { age: 46, title: "VP",             sprite: "gray", speed: 360, dur: 11, cost: "Dad's 80th", scene: "cake", boss: "Big year. Congrats, VP.", props: ["tower", "bighouse", "bigcar", "plane"] },
+    { age: 54, title: "SVP",            sprite: "gray", speed: 420, dur: 10, cost: "watching them grow up", scene: "kite", boss: "SVP. What a run.", props: ["tower", "bighouse", "bigcar", "plane"] },
     { age: 62, title: "Retired",        sprite: "old",  speed: 240, dur: 8,  props: ["tree", "bench", "bighouse"] },
   ];
   const END_AGE = 71;
@@ -53,9 +53,10 @@
   };
 
   // a skipped event sits beside the road; passing it, the bag quietly grows.
-  // The boss is gone by BOSS_GO + 0.06; the event comes a beat later, so each moment gets its own attention.
-  const BOSS_GO = 0.26;
-  CD.EVENT_AT = 0.45;
+  // One thing at a time: a quiet beat after the promotion, then the boss (in at BOSS_IN, talks until BOSS_GO,
+  // gone by BOSS_GO + 0.06), another quiet beat, then the event; its fork closes before the next promotion.
+  const BOSS_IN = 0.12, BOSS_GO = 0.34;
+  CD.EVENT_AT = 0.52;
   const EVENTS = STAGES.filter((s) => s.cost).map((s) => ({ label: s.cost, scene: s.scene, d: s.d0 + CD.EVENT_AT * (s.d1 - s.d0), mw: 0.3 * s.speed }));
   CD.EVENTS = EVENTS;
   CD.regretsAt = (d) => EVENTS.filter((e) => e.d <= d).length;
@@ -399,14 +400,14 @@
     ctx.globalAlpha = 1;
 
     // the boss walks in, keeps pace, congratulates, and falls behind
-    // (fractions of the stage: in by 0.04, talks until BOSS_GO, gone by BOSS_GO + 0.06)
+    // (fractions of the stage: walks in BOSS_IN..+0.04, talks until BOSS_GO, gone by BOSS_GO + 0.06)
     let bubble = null;
-    if (s.boss && f < BOSS_GO + 0.06) {
-      const enter = clamp((0.04 - f) / 0.04, 0, 1), leave = clamp((f - BOSS_GO) / 0.06, 0, 1);
+    if (s.boss && f > BOSS_IN && f < BOSS_GO + 0.06) {
+      const enter = clamp((BOSS_IN + 0.04 - f) / 0.04, 0, 1), leave = clamp((f - BOSS_GO) / 0.06, 0, 1);
       const bx = o.heroX + 30 + enter * W - leave * (o.heroX + 80);
       const hair = ["#3b2f2a", "#8a6a4a", "#222", "#6b4a3a", "#b0a89c", "#c4c0b8", "#888"][s.i % 7];
       CD.drawSprite(ctx, SPR.suit[o.frame], bx, gy, { h: hair, j: "#2a2f38", t: "#3f6aa8" });
-      if (f > 0.04 && f < BOSS_GO) bubble = { x: bx, text: s.boss };
+      if (f > BOSS_IN + 0.04 && f < BOSS_GO) bubble = { x: bx, text: s.boss };
     }
 
     if (HK.road) HK.road(env);

@@ -61,10 +61,10 @@ The reaper may name the bag in the intro ("You can put that down now… The bag.
 - serves: pm/product#reaper-free-text · code: corporate-dino/conversation.js, corporate-dino/lib/ending.js · by: dev · 2026-11-30
 
 ## boss-congrats
-On each promotion a boss walks in, keeps pace beside the hero and says a ≤4-word sincere congratulation in a pixel bubble ("Proud of you, Manager."), then leaves; about a second later the skipped event's fork opens (boss gone by 0.32 of the stage, event at 0.45; career stages +2s so the fork keeps its time).
-- why: success, then its cost, one after the other so each gets the player's full attention; sincere, never a caricature (ceo/business#hindsight-not-judgment)
-- not: boss and cost in the same second (replaced 2026-11-30: two things at once split attention)
-- serves: pm/product#regret-bag-no-choice · pm/product#auto-run-no-obstacles · code: corporate-dino/lib/world.js · by: dev · 2026-11-30
+On each promotion a boss walks in, keeps pace beside the hero and says a ≤4-word sincere congratulation in a pixel bubble ("Proud of you, Manager."), then leaves; the skipped event's fork follows. Every moment is framed by a quiet beat of ~1.2s: promotion → quiet → boss (in at 0.12 of the stage, gone by 0.40) → quiet → fork (0.52 to 0.95) → quiet → next promotion. Career stages are 10-11s so the boss and fork keep their seconds.
+- why: success, then its cost, one after the other with room to breathe, so each gets the player's full attention without overload; sincere, never a caricature (ceo/business#hindsight-not-judgment)
+- not: boss and cost in the same second (replaced 2026-11-30: two things at once split attention) · boss arriving the instant the last fork closes (replaced 2026-12-03: back-to-back moments overloaded the player)
+- serves: pm/product#regret-bag-no-choice · pm/product#auto-run-no-obstacles · code: corporate-dino/lib/world.js, corporate-dino/lib/fork.js · by: dev · 2026-12-03
 
 ## silent-bag
 Passing a skipped event, the bag grows smoothly and silently. No slowdown, sound, glance back, stone arc or dip; the event caption just fades gray.

@@ -6,7 +6,7 @@
   const CD = (window.CD = window.CD || {});
   const P = CD.P, SPR = CD.SPR;
   const FH = 120; // fork height, css px
-  const SPAN = 0.52; // the fork stays open for this fraction of the stage after the event (event at CD.EVENT_AT)
+  const SPAN = 0.43; // the fork stays open for this fraction of the stage after the event (event at CD.EVENT_AT; closed by 0.95)
 
   // ---------- drawing helpers (css px; art pixel = P) ----------
   const B = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
